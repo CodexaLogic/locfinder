@@ -41,8 +41,8 @@ class Frontend {
 	 * Checks for a configured Google Maps API key and at least one published
 	 * location. The notice is shown only to users who can manage settings.
 	 *
-	 * @return string  Notice HTML, or empty string if nothing to report
-	 *                 or the current user can't manage settings.
+	 * @return string Notice HTML, or empty string if nothing to report
+	 *                or the current user can't manage settings.
 	 */
 	public static function renderSetupNotice(): string {
 		static $rendered = false;
@@ -181,8 +181,8 @@ class Frontend {
 	/**
 	 * Renders an icon for a setup-notice item.
 	 *
-	 * @param  string $icon  Icon name.
-	 * @return string        SVG markup, or an empty string if unknown.
+	 * @param  string $icon Icon name.
+	 * @return string SVG markup, or an empty string if unknown.
 	 */
 	private static function renderSetupIcon(string $icon): string {
 		$svgStyle = 'display:block;width:var(--locfinder-space-4);'
@@ -353,7 +353,7 @@ class Frontend {
 	/**
 	 * Applies the configured primary color to a stylesheet.
 	 *
-	 * @param  string $handle  Registered stylesheet handle.
+	 * @param  string $handle Registered stylesheet handle.
 	 * @return void
 	 */
 	private static function applyPrimaryColorOverride(string $handle): void {
@@ -369,9 +369,9 @@ class Frontend {
 	/**
 	 * Adds type="module" to Locfinder frontend script tags.
 	 *
-	 * @param  string $tag     Original script tag.
-	 * @param  string $handle  Registered script handle.
-	 * @return string          Updated script tag.
+	 * @param  string $tag    Original script tag.
+	 * @param  string $handle Registered script handle.
+	 * @return string Updated script tag.
 	 */
 	public function updateScriptTag(string $tag, string $handle): string {
 		$handlesToModify = [
@@ -389,9 +389,9 @@ class Frontend {
 	/**
 	 * Gets a single contact value by type from a set of contact rows.
 	 *
-	 * @param  array  $contacts  Contact rows from LocationRepository.
-	 * @param  string $type      Contact type to look up ('phone', 'email', 'website').
-	 * @return string            The first matching value, or '' if none found.
+	 * @param  array  $contacts Contact rows from LocationRepository.
+	 * @param  string $type     Contact type to look up ('phone', 'email', 'website').
+	 * @return string The first matching value, or '' if none found.
 	 */
 	public static function getContactValue(array $contacts, string $type): string {
 		foreach ($contacts as $contact) {
@@ -409,13 +409,13 @@ class Frontend {
 	 * Accepts pre-fetched contacts, terms, and hours to avoid redundant queries
 	 * when rendering multiple locations.
 	 *
-	 * @param  int    $postId      Location post ID.
-	 * @param  string $taxonomy    Taxonomy used for location terms.
-	 * @param  array  $contacts    Pre-fetched contacts.
-	 * @param  array  $terms       Pre-fetched terms.
-	 * @param  array  $hours       Pre-fetched hours.
-	 * @param  array  $visibility  Field visibility and link settings.
-	 * @return string              Rendered location information.
+	 * @param  int    $postId     Location post ID.
+	 * @param  string $taxonomy   Taxonomy used for location terms.
+	 * @param  array  $contacts   Pre-fetched contacts.
+	 * @param  array  $terms      Pre-fetched terms.
+	 * @param  array  $hours      Pre-fetched hours.
+	 * @param  array  $visibility Field visibility and link settings.
+	 * @return string Rendered location information.
 	 */
 	public function getLocationInfo(int $postId, string $taxonomy = 'locfinder_category', array $contacts = [], array $terms = [], array $hours = [], array $visibility = []): string {
 		if ($postId <= 0) {
@@ -431,6 +431,7 @@ class Frontend {
 		$showCategories      = array_key_exists('categories', $visibility) ? (bool) $visibility['categories'] : true;
 		$showViewDetailsLink = array_key_exists('viewDetailsLink', $visibility) ? (bool) $visibility['viewDetailsLink'] : true;
 		$linkTarget          = array_key_exists('linkTarget', $visibility) ? (string) $visibility['linkTarget'] : Options::getResultLinkTarget();
+		$viewDetailsLabel    = array_key_exists('viewDetailsLabel', $visibility) ? (string) $visibility['viewDetailsLabel'] : '';
 
 		$output = '';
 		$row    = $this->repo->getLocationByPostId($postId);
@@ -457,7 +458,7 @@ class Frontend {
 
 		$directionsHtml  = $showDirections ? self::renderDirectionsHtml($lat, $lng) : '';
 		$viewDetailsHtml = $showViewDetailsLink
-			? '<div class="locfinder-location__view-details"><a href="' . esc_url(get_permalink($postId)) . '"' . ($linkTarget === 'new' ? ' target="_blank" rel="noopener"' : '') . '>' . esc_html__('View Details', 'locfinder') . ($linkTarget === 'new' ? self::renderNewTabSrText() : '') . '</a></div>'
+			? self::renderViewDetailsHtml($postId, $linkTarget, $viewDetailsLabel, 'results')
 			: '';
 
 		if ($directionsHtml || $viewDetailsHtml) {
@@ -493,11 +494,11 @@ class Frontend {
 	 *
 	 * Returns each contact row separately for flexible placement by callers.
 	 *
-	 * @param  int   $postId       Location post ID.
-	 * @param  array $contacts     Contact rows.
-	 * @param  bool  $showPhone    Whether to render the phone row.
-	 * @param  bool  $showEmail    Whether to render the email row.
-	 * @param  bool  $showWebsite  Whether to render the website row.
+	 * @param  int                                             $postId      Location post ID.
+	 * @param  array                                           $contacts    Contact rows.
+	 * @param  bool                                            $showPhone   Whether to render the phone row.
+	 * @param  bool                                            $showEmail   Whether to render the email row.
+	 * @param  bool                                            $showWebsite Whether to render the website row.
 	 * @return array{phone:string,email:string,website:string}
 	 */
 	private static function renderContactRows(int $postId, array $contacts, bool $showPhone, bool $showEmail, bool $showWebsite): array {
@@ -564,11 +565,49 @@ class Frontend {
 	}
 
 	/**
+	 * Renders the "View Details" link for a location.
+	 *
+	 * Filtered markup is printed as-is: callbacks must return escaped HTML.
+	 *
+	 * @param  int    $postId     Location post ID.
+	 * @param  string $linkTarget 'same' or 'new'.
+	 * @param  string $label      Instance label; '' uses the site setting.
+	 * @param  string $context    'results' or 'map_popup'.
+	 * @return string Link markup, or '' to omit it.
+	 */
+	public static function renderViewDetailsHtml(int $postId, string $linkTarget, string $label, string $context): string {
+		$label = (string) apply_filters(
+			'locfinder/view_details_label',
+			$label !== '' ? $label : Options::getViewDetailsLabel(),
+			$postId,
+			$context
+		);
+		$url = (string) apply_filters('locfinder/view_details_url', (string) get_permalink($postId), $postId, $context);
+
+		if ($label === '' || $url === '') {
+			return '';
+		}
+
+		$isNewTab = $linkTarget === 'new';
+		$html     = '<div class="locfinder-location__view-details"><a href="' . esc_url($url) . '"'
+			. ($isNewTab ? ' target="_blank" rel="noopener"' : '') . '>'
+			. esc_html($label)
+			. ($isNewTab ? self::renderNewTabSrText() : '')
+			. '</a></div>';
+
+		return (string) apply_filters('locfinder/view_details_html', $html, $postId, $context, [
+			'label'      => $label,
+			'url'        => $url,
+			'linkTarget' => $linkTarget,
+		]);
+	}
+
+	/**
 	 * Renders a Google Maps directions link.
 	 *
-	 * @param  float|null $lat  Latitude.
-	 * @param  float|null $lng  Longitude.
-	 * @return string           Directions markup, or an empty string if unavailable.
+	 * @param  float|null $lat Latitude.
+	 * @param  float|null $lng Longitude.
+	 * @return string     Directions markup, or an empty string if unavailable.
 	 */
 	private static function renderDirectionsHtml(?float $lat, ?float $lng): string {
 		if ($lat === null || $lng === null) {
@@ -592,30 +631,32 @@ class Frontend {
 	 * Uses pre-fetched contacts and hours when available and loads missing data
 	 * from the repository.
 	 *
-	 * @param  int   $postId      Location post ID.
-	 * @param  array $contacts    Pre-fetched contacts.
-	 * @param  array $hours       Pre-fetched hours.
-	 * @param  array $visibility  Field visibility settings.
-	 * @return array{address:string,openBadgeHtml:string,phoneHtml:string,websiteHtml:string,directionsHtml:string}
+	 * @param  int                                                                                                                         $postId     Location post ID.
+	 * @param  array                                                                                                                       $contacts   Pre-fetched contacts.
+	 * @param  array                                                                                                                       $hours      Pre-fetched hours.
+	 * @param  array                                                                                                                       $visibility Field visibility settings.
+	 * @return array{address:string,openBadgeHtml:string,phoneHtml:string,websiteHtml:string,directionsHtml:string,viewDetailsHtml:string}
 	 */
 	public function getLocationDetailParts(int $postId, array $contacts, array $hours, array $visibility = []): array {
 		$empty = [
-			'address'        => '',
-			'openBadgeHtml'  => '',
-			'phoneHtml'      => '',
-			'websiteHtml'    => '',
-			'directionsHtml' => '',
+			'address'         => '',
+			'openBadgeHtml'   => '',
+			'phoneHtml'       => '',
+			'websiteHtml'     => '',
+			'directionsHtml'  => '',
+			'viewDetailsHtml' => '',
 		];
 
 		if ($postId <= 0) {
 			return $empty;
 		}
 
-		$showAddress    = array_key_exists('address', $visibility) ? (bool) $visibility['address'] : true;
-		$showDirections = array_key_exists('directions', $visibility) ? (bool) $visibility['directions'] : true;
-		$showPhone      = array_key_exists('phone', $visibility) ? (bool) $visibility['phone'] : true;
-		$showWebsite    = array_key_exists('website', $visibility) ? (bool) $visibility['website'] : true;
-		$showOpenBadge  = array_key_exists('openBadge', $visibility) ? (bool) $visibility['openBadge'] : Options::getShowOpenNowBadge();
+		$showAddress      = array_key_exists('address', $visibility) ? (bool) $visibility['address'] : true;
+		$showDirections   = array_key_exists('directions', $visibility) ? (bool) $visibility['directions'] : true;
+		$showPhone        = array_key_exists('phone', $visibility) ? (bool) $visibility['phone'] : true;
+		$showWebsite      = array_key_exists('website', $visibility) ? (bool) $visibility['website'] : true;
+		$showOpenBadge    = array_key_exists('openBadge', $visibility) ? (bool) $visibility['openBadge'] : Options::getShowOpenNowBadge();
+		$viewDetailsLabel = array_key_exists('viewDetailsLabel', $visibility) ? (string) $visibility['viewDetailsLabel'] : '';
 
 		$row     = $this->repo->getLocationByPostId($postId);
 		$address = ($showAddress && $row) ? Helper::formatAddress($row) : '';
@@ -650,11 +691,12 @@ class Frontend {
 		$openBadgeHtml = ($showOpenBadge && !empty($hours)) ? self::renderOpenNowBadge($hours) : '';
 
 		return [
-			'address'        => $address,
-			'openBadgeHtml'  => $openBadgeHtml,
-			'phoneHtml'      => $contactRows['phone'],
-			'websiteHtml'    => $contactRows['website'],
-			'directionsHtml' => $directionsHtml,
+			'address'         => $address,
+			'openBadgeHtml'   => $openBadgeHtml,
+			'phoneHtml'       => $contactRows['phone'],
+			'websiteHtml'     => $contactRows['website'],
+			'directionsHtml'  => $directionsHtml,
+			'viewDetailsHtml' => self::renderViewDetailsHtml($postId, Options::getResultLinkTarget(), $viewDetailsLabel, 'map_popup'),
 		];
 	}
 
@@ -663,8 +705,8 @@ class Frontend {
 	 *
 	 * Filtered through the `locfinder/pro/open_now_badge` filter.
 	 *
-	 * @param  array $hours  Location hours.
-	 * @return string        Badge HTML, or an empty string.
+	 * @param  array  $hours Location hours.
+	 * @return string Badge HTML, or an empty string.
 	 */
 	public static function renderOpenNowBadge(array $hours): string {
 		return (string) apply_filters('locfinder/pro/open_now_badge', '', $hours);
@@ -673,8 +715,8 @@ class Frontend {
 	/**
 	 * Renders configured weekly hours as an HTML table.
 	 *
-	 * @param  array $hours  Location hours.
-	 * @return string        Hours table, or an empty string if no hours are configured.
+	 * @param  array  $hours Location hours.
+	 * @return string Hours table, or an empty string if no hours are configured.
 	 */
 	public static function renderHoursTable(array $hours): string {
 		if (empty($hours)) {
@@ -734,8 +776,8 @@ class Frontend {
 	 * Classic themes can override the plugin template from the active theme.
 	 * Block themes use WordPress block-template resolution instead.
 	 *
-	 * @param  string $template  Current template path.
-	 * @return string            Resolved template path.
+	 * @param  string $template Current template path.
+	 * @return string Resolved template path.
 	 */
 	public function loadTemplate(string $template): string {
 		if (is_singular('locfinder_location')) {

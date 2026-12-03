@@ -13,6 +13,7 @@ vite.config.js
 eslint.config.js
 scripts
 CLAUDE.md
+Claude outputs
 packaged
 src
 .wp-env.json

@@ -42,6 +42,7 @@
 		"showExcerpt": { "type": "boolean", "default": false },
 		"showOpenBadge": { "type": "boolean" },
 		"showCategories": { "type": "boolean", "default": true },
+		"viewDetailsLabel": { "type": "string", "default": "" },
 		"taxonomy": { "type": "string", "default": "" }
 	},
 	"textdomain": "locfinder",

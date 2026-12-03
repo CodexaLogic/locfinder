@@ -163,6 +163,7 @@ export default function Edit({ attributes, setAttributes }) {
 		showOpenBadge,
 		pinColor,
 		taxonomy,
+		viewDetailsLabel,
 	} = attributes;
 
 	const effectiveLayout =
@@ -616,6 +617,18 @@ export default function Edit({ attributes, setAttributes }) {
 							)}
 						/>
 					)}
+
+					<TextControl
+						label={__("View Details Label", "locfinder")}
+						help={__(
+							"Leave blank to use the site setting.",
+							"locfinder"
+						)}
+						value={viewDetailsLabel}
+						onChange={(value) =>
+							setAttributes({ viewDetailsLabel: value })
+						}
+					/>
 				</PanelBody>
 
 				{mapsEnabled && (

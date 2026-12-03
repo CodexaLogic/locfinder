@@ -22,3 +22,7 @@ Thumbs.db
 
 *.log
 npm-debug.log*
+
+# Local AI working files
+CLAUDE.md
+Claude outputs/

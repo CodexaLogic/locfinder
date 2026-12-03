@@ -159,6 +159,15 @@ class Results extends Base {
 			['label_for' => 'result_link_target']
 		);
 
+		add_settings_field(
+			'view_details_label',
+			__('View Details Label', 'locfinder'),
+			[$this, 'renderViewDetailsLabel'],
+			$this->getSlug(),
+			'locfinder_results_behavior',
+			['label_for' => 'view_details_label']
+		);
+
 		if (has_action('locfinder/pro/render_results_fields')) {
 			add_settings_field(
 				'locfinder_pro_results_template_fields',
@@ -189,7 +198,7 @@ class Results extends Base {
 	 * is defined in $messages, or a generic fallback otherwise.
 	 *
 	 * @param array $args {
-	 *     Optional. Display arguments.
+	 *                    Optional. Display arguments.
 	 *
 	 *     @type string $context Which locked field this is for ('distance',
 	 *                            'templates'). Selects the message text.
@@ -355,6 +364,23 @@ class Results extends Base {
 	}
 
 	/**
+	 * Renders the site-wide "View Details" label field.
+	 *
+	 * Left blank, the translated default is used. Blocks and shortcodes
+	 * can override it per instance.
+	 *
+	 * @return void
+	 */
+	public function renderViewDetailsLabel(): void {
+		printf(
+			'<input id="view_details_label" type="text" class="regular-text" name="%1$s" value="%2$s" placeholder="%3$s" />',
+			esc_attr($this->getOptionName() . '[view_details_label]'),
+			esc_attr((string) $this->getPageOption('view_details_label', '')),
+			esc_attr__('View Details', 'locfinder')
+		);
+	}
+
+	/**
 	 * Renders the no results message text field.
 	 *
 	 * Controls the message displayed when a search finds nothing. Left
@@ -398,6 +424,10 @@ class Results extends Base {
 		$out['result_link_target'] = isset($options['result_link_target'])
 			? Sanitizer::select($options['result_link_target'], ['same', 'new'], 'same')
 			: (string) ($existing['result_link_target'] ?? 'same');
+
+		$out['view_details_label'] = isset($options['view_details_label'])
+			? Sanitizer::text($options['view_details_label'], 80)
+			: (string) ($existing['view_details_label'] ?? '');
 
 		// Results per page (min 1, practical cap at 100 matches AjaxController::MAX_PER_PAGE).
 		$perPage                 = isset($options['results_per_page']) ? (int) $options['results_per_page'] : (int) ($existing['results_per_page'] ?? 12);

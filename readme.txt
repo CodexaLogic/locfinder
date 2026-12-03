@@ -6,7 +6,7 @@ Tags: store locator, location finder, resource directory, business directory, go
 Requires at least: 6.5
 Requires PHP:      8.0
 Tested up to:      7.1
-Stable tag:        1.4.0
+Stable tag:        1.5.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,12 @@ Yes. Use the `locfinder` text domain and place translation files in the `/langua
 8. The Location Finder block in the WordPress editor, with every display option easily configurable.
 
 == Changelog ==
+
+= 1.5.0 =
+* New: Change the "View Details" button text for the whole site in Settings → Results.
+* New: Change the button text for a single directory with the block's "View Details Label" setting or the shortcode's `view_details_label` argument.
+* New: Developer filters `locfinder/view_details_label`, `locfinder/view_details_url`, and `locfinder/view_details_html` to change the button's text, link, or markup.
+* Improved: The map pin popup uses the same "View Details" button as the results list.
 
 = 1.4.0 =
 * New: Choose what your directory lists, such as Locations, Stores, Programs, or Services, or enter your own name. Admin menus, buttons, block editor labels, and messages visitors see follow your choice.

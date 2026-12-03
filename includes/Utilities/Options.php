@@ -104,7 +104,7 @@ class Options {
 	 * a given key. Later entries in PAGE_OPTIONS win on key collision, but
 	 * pages should not define overlapping keys.
 	 *
-	 * @return array<string,mixed>  Merged options from all settings pages.
+	 * @return array<string,mixed> Merged options from all settings pages.
 	 */
 	public static function getAllOptions(): array {
 		if (self::$cache === null) {
@@ -123,9 +123,9 @@ class Options {
 	/**
 	 * Gets a single option value by key.
 	 *
-	 * @param  string $key      The option key to retrieve.
-	 * @param  mixed  $default  Fallback value if the key is not set.
-	 * @return mixed            The stored value, or $default if not set.
+	 * @param  string $key     The option key to retrieve.
+	 * @param  mixed  $default Fallback value if the key is not set.
+	 * @return mixed  The stored value, or $default if not set.
 	 */
 	public static function getOption(string $key, mixed $default = ''): mixed {
 		return self::getAllOptions()[$key] ?? $default;
@@ -152,7 +152,7 @@ class Options {
 	 * When disabled, the plugin functions purely as a searchable directory
 	 * with no map, no API key prompt, and no map-related setup nagging.
 	 *
-	 * @return bool  True if Google Maps is enabled.
+	 * @return bool True if Google Maps is enabled.
 	 */
 	public static function getMapEnabled(): bool {
 		return (bool) self::getOption('enable_map', true);
@@ -164,7 +164,7 @@ class Options {
 	 * Built per call instead of stored in a constant so every name is
 	 * translated in the current locale.
 	 *
-	 * @return array<string,array{singular: string, plural: string, singularLower: string, pluralLower: string}>  Preset key => names.
+	 * @return array<string,array{singular: string, plural: string, singularLower: string, pluralLower: string}> Preset key => names.
 	 */
 	public static function getItemLabelPresets(): array {
 		// translators: Names a site owner can choose for what their directory lists (e.g. "Programs" for a program directory). "Mid-sentence" versions appear inside a sentence, as in "No programs found."
@@ -235,7 +235,7 @@ class Options {
 	/**
 	 * Gets the presets grouped for the General settings dropdown, in display order.
 	 *
-	 * @return array<int,array{label: string, keys: string[]}>  Groups of preset keys.
+	 * @return array<int,array{label: string, keys: string[]}> Groups of preset keys.
 	 */
 	public static function getItemLabelPresetGroups(): array {
 		return [
@@ -257,7 +257,7 @@ class Options {
 	/**
 	 * Gets the stored entry name choice.
 	 *
-	 * @return string  A preset key from getItemLabelPresets(), or ITEM_LABEL_CUSTOM.
+	 * @return string A preset key from getItemLabelPresets(), or ITEM_LABEL_CUSTOM.
 	 */
 	public static function getItemLabelKey(): string {
 		return self::normalizeItemLabelKey((string) self::getOption('item_label', self::ITEM_LABEL_DEFAULT));
@@ -266,7 +266,7 @@ class Options {
 	/**
 	 * Gets what the site calls its entries, e.g. "Program" / "Programs".
 	 *
-	 * @return array{singular: string, plural: string, singularLower: string, pluralLower: string}  Entry names.
+	 * @return array{singular: string, plural: string, singularLower: string, pluralLower: string} Entry names.
 	 */
 	public static function getItemLabels(): array {
 		return self::$itemLabels ??= self::resolveItemLabels([
@@ -283,8 +283,8 @@ class Options {
 	 * `locfinder/item_labels` filter. A custom choice with an empty name, or
 	 * a malformed filter result, falls back so a label is never blank.
 	 *
-	 * @param  array $settings  General settings, e.g. the saved locfinder_general value.
-	 * @return array{singular: string, plural: string, singularLower: string, pluralLower: string}  Entry names.
+	 * @param  array                                                                               $settings General settings, e.g. the saved locfinder_general value.
+	 * @return array{singular: string, plural: string, singularLower: string, pluralLower: string} Entry names.
 	 */
 	public static function resolveItemLabels(array $settings): array {
 		$presets = self::getItemLabelPresets();
@@ -306,8 +306,8 @@ class Options {
 		 * Return an array with non-empty 'singular' and 'plural' strings.
 		 * 'singularLower' and 'pluralLower' are optional and derived when missing.
 		 *
-		 * @param array  $labels  Entry names: singular, plural, singularLower, pluralLower.
-		 * @param string $key     Stored choice: a preset key or 'custom'.
+		 * @param array  $labels Entry names: singular, plural, singularLower, pluralLower.
+		 * @param string $key    Stored choice: a preset key or 'custom'.
 		 */
 		$filtered = apply_filters('locfinder/item_labels', $labels, $key);
 
@@ -331,8 +331,8 @@ class Options {
 	/**
 	 * Returns a valid entry name choice, falling back to the default.
 	 *
-	 * @param  string $key  Stored choice.
-	 * @return string       A preset key, or ITEM_LABEL_CUSTOM.
+	 * @param  string $key Stored choice.
+	 * @return string A preset key, or ITEM_LABEL_CUSTOM.
 	 */
 	private static function normalizeItemLabelKey(string $key): string {
 		if ($key === self::ITEM_LABEL_CUSTOM || array_key_exists($key, self::getItemLabelPresets())) {
@@ -345,9 +345,9 @@ class Options {
 	/**
 	 * Builds the four entry name forms from a typed singular and plural.
 	 *
-	 * @param  string $singular  Singular name as typed, e.g. "Food Bank".
-	 * @param  string $plural    Plural name as typed, e.g. "Food Banks".
-	 * @return array{singular: string, plural: string, singularLower: string, pluralLower: string}  Entry names.
+	 * @param  string                                                                              $singular Singular name as typed, e.g. "Food Bank".
+	 * @param  string                                                                              $plural   Plural name as typed, e.g. "Food Banks".
+	 * @return array{singular: string, plural: string, singularLower: string, pluralLower: string} Entry names.
 	 */
 	private static function buildItemLabels(string $singular, string $plural): array {
 		return [
@@ -365,8 +365,8 @@ class Options {
 	 * rules (German capitalizes every noun). All-caps names such as "FAQ"
 	 * are kept as typed.
 	 *
-	 * @param  string $name  Name as typed.
-	 * @return string        Name for use mid-sentence.
+	 * @param  string $name Name as typed.
+	 * @return string Name for use mid-sentence.
 	 */
 	private static function toSentenceCase(string $name): string {
 		if (!str_starts_with(determine_locale(), 'en') || $name === mb_strtoupper($name)) {
@@ -381,7 +381,7 @@ class Options {
 	 *
 	 * Empty string is the valid "not configured" state, intentionally no fallback.
 	 *
-	 * @return string  API key, or empty string if not configured.
+	 * @return string API key, or empty string if not configured.
 	 */
 	public static function getApiKey(): string {
 		return (string) self::getOption('google_maps_api_key', '');
@@ -392,7 +392,7 @@ class Options {
 	 *
 	 * Empty string is the valid "not configured" state, intentionally no fallback.
 	 *
-	 * @return string  Map ID, or empty string if not configured.
+	 * @return string Map ID, or empty string if not configured.
 	 */
 	public static function getMapId(): string {
 		return (string) self::getOption('google_maps_map_id', '');
@@ -401,7 +401,7 @@ class Options {
 	/**
 	 * Gets the distance unit for radius values and distance display.
 	 *
-	 * @return string  'mi' or 'km'.
+	 * @return string 'mi' or 'km'.
 	 */
 	public static function getDistanceUnit(): string {
 		$value = (string) self::getOption('distance_unit', 'mi');
@@ -489,7 +489,7 @@ class Options {
 	/**
 	 * Gets the default map zoom level.
 	 *
-	 * @return int  Zoom level, clamped between 1 and 20.
+	 * @return int Zoom level, clamped between 1 and 20.
 	 */
 	public static function getDefaultZoom(): int {
 		return max(1, min(20, (int) self::getOption('default_zoom', 11)));
@@ -498,7 +498,7 @@ class Options {
 	/**
 	 * Gets the number of results to show per page in search results.
 	 *
-	 * @return int  Results per page, clamped between 1 and 100.
+	 * @return int Results per page, clamped between 1 and 100.
 	 */
 	public static function getResultsPerPage(): int {
 		return max(1, min(100, (int) self::getOption('results_per_page', 12)));
@@ -507,7 +507,7 @@ class Options {
 	/**
 	 * Gets the configured target for result links.
 	 *
-	 * @return string  'same' or 'new'.
+	 * @return string 'same' or 'new'.
 	 */
 	public static function getResultLinkTarget(): string {
 		$value = (string) self::getOption('result_link_target', 'same');
@@ -515,9 +515,19 @@ class Options {
 	}
 
 	/**
+	 * Gets the site-wide label for result "View Details" links.
+	 *
+	 * @return string Saved label, or the translated default.
+	 */
+	public static function getViewDetailsLabel(): string {
+		$value = (string) self::getOption('view_details_label', '');
+		return $value !== '' ? $value : __('View Details', 'locfinder');
+	}
+
+	/**
 	 * Gets the configured results list layout.
 	 *
-	 * @return string  'grid' or 'list'.
+	 * @return string 'grid' or 'list'.
 	 */
 	public static function getResultsLayout(): string {
 		$value = (string) self::getOption('results_layout', 'grid');
@@ -527,7 +537,7 @@ class Options {
 	/**
 	 * Gets the configured results position relative to the map.
 	 *
-	 * @return string  'bottom', 'left', or 'right'.
+	 * @return string 'bottom', 'left', or 'right'.
 	 */
 	public static function getResultsPosition(): string {
 		$value = (string) self::getOption('results_position', 'left');
@@ -538,7 +548,7 @@ class Options {
 	 * Gets the configured number of result columns used when Results Position
 	 * is 'left' or 'right'. Has no effect when Results Position is 'bottom'.
 	 *
-	 * @return int  1 or 2.
+	 * @return int 1 or 2.
 	 */
 	public static function getResultsSideColumns(): int {
 		$value = (int) self::getOption('results_side_columns', 2);
@@ -559,8 +569,8 @@ class Options {
 	/**
 	 * Determines whether a given taxonomy is allowed for filtering locations.
 	 *
-	 * @param  string $taxonomy  The taxonomy to check.
-	 * @return bool              True if the taxonomy is allowed.
+	 * @param  string $taxonomy The taxonomy to check.
+	 * @return bool   True if the taxonomy is allowed.
 	 */
 	public static function isTaxonomyAllowed(string $taxonomy): bool {
 		return $taxonomy === 'locfinder_category';
@@ -583,7 +593,7 @@ class Options {
 	 * This feature is delegated entirely to the Pro plugin through the
 	 * `locfinder/pro/result_item_template` filter.
 	 *
-	 * @return string  Custom HTML template supplied by the Pro add-on, or empty string if Pro is not active.
+	 * @return string Custom HTML template supplied by the Pro add-on, or empty string if Pro is not active.
 	 */
 	public static function getResultItemTemplate(): string {
 		return (string) apply_filters('locfinder/pro/result_item_template', '');
@@ -592,7 +602,7 @@ class Options {
 	/**
 	 * Gets the configured sorting method for search results.
 	 *
-	 * @return string  'distance', 'title', or 'date'.
+	 * @return string 'distance', 'title', or 'date'.
 	 */
 	public static function getSortBy(): string {
 		$value = (string) self::getOption('sort_by', 'title');
@@ -616,7 +626,7 @@ class Options {
 	 * The built-in list is fixed. Any plugin may supply its own values through
 	 * the `locfinder_radius_values` filter.
 	 *
-	 * @return string  Comma-separated distances, e.g. '10,25,50,75'.
+	 * @return string Comma-separated distances, e.g. '10,25,50,75'.
 	 */
 	public static function getRadiusValues(): string {
 		return (string) apply_filters('locfinder_radius_values', '10,25,50,75');
@@ -644,7 +654,7 @@ class Options {
 	/**
 	 * Gets the placeholder text for the keyword search input.
 	 *
-	 * @return string  Placeholder text, falls back to 'Keyword' if not configured.
+	 * @return string Placeholder text, falls back to 'Keyword' if not configured.
 	 */
 	public static function getKeywordPlaceholder(): string {
 		$value = (string) self::getOption('keyword_placeholder', '');
@@ -654,7 +664,7 @@ class Options {
 	/**
 	 * Gets the placeholder text for the address search input.
 	 *
-	 * @return string  Placeholder text, falls back to 'Address or postal code' if not configured.
+	 * @return string Placeholder text, falls back to 'Address or postal code' if not configured.
 	 */
 	public static function getAddressPlaceholder(): string {
 		$value = (string) self::getOption('address_placeholder', '');
@@ -664,7 +674,7 @@ class Options {
 	/**
 	 * Gets the label for the search submit button.
 	 *
-	 * @return string  Button label, falls back to 'Search' if not configured.
+	 * @return string Button label, falls back to 'Search' if not configured.
 	 */
 	public static function getSearchButtonLabel(): string {
 		$value = (string) self::getOption('search_button_label', '');
@@ -674,7 +684,7 @@ class Options {
 	/**
 	 * Gets the sr-only label for the radius select in the search form.
 	 *
-	 * @return string  Field label, falls back to 'Select Radius' if not configured.
+	 * @return string Field label, falls back to 'Select Radius' if not configured.
 	 */
 	public static function getRadiusLabel(): string {
 		$value = (string) self::getOption('radius_label', '');
@@ -684,7 +694,7 @@ class Options {
 	/**
 	 * Gets the sr-only label for the category select in the search form.
 	 *
-	 * @return string  Field label, falls back to 'Select Category' if not configured.
+	 * @return string Field label, falls back to 'Select Category' if not configured.
 	 */
 	public static function getCategoryLabel(): string {
 		$value = (string) self::getOption('category_label', '');
@@ -694,7 +704,7 @@ class Options {
 	/**
 	 * Gets the text for the "Any Distance" first option in the radius dropdown.
 	 *
-	 * @return string  First option text, falls back to 'Any Distance' if not configured.
+	 * @return string First option text, falls back to 'Any Distance' if not configured.
 	 */
 	public static function getAnyDistanceText(): string {
 		$value = (string) self::getOption('any_distance_text', '');
@@ -704,7 +714,7 @@ class Options {
 	/**
 	 * Gets the text for the "All Categories" first option in the category dropdown.
 	 *
-	 * @return string  First option text, falls back to 'All Categories' if not configured.
+	 * @return string First option text, falls back to 'All Categories' if not configured.
 	 */
 	public static function getAllCategoriesText(): string {
 		$value = (string) self::getOption('all_categories_text', '');
@@ -714,7 +724,7 @@ class Options {
 	/**
 	 * Gets the configured pin color for map markers.
 	 *
-	 * @return string  Hex color, falls back to self::DEFAULT_COLOR if not configured.
+	 * @return string Hex color, falls back to self::DEFAULT_COLOR if not configured.
 	 */
 	public static function getPinColor(): string {
 		return self::getColorOption('pin_color');
@@ -723,7 +733,7 @@ class Options {
 	/**
 	 * Gets the configured primary color.
 	 *
-	 * @return string  Hex color, falls back to self::DEFAULT_COLOR if not configured.
+	 * @return string Hex color, falls back to self::DEFAULT_COLOR if not configured.
 	 */
 	public static function getPrimaryColor(): string {
 		return self::getColorOption('primary_color');
@@ -732,8 +742,8 @@ class Options {
 	/**
 	 * Shared fallback logic for the two hex color options above.
 	 *
-	 * @param  string $optionKey  The option key to read.
-	 * @return string             Hex color, falls back to self::DEFAULT_COLOR if not configured.
+	 * @param  string $optionKey The option key to read.
+	 * @return string Hex color, falls back to self::DEFAULT_COLOR if not configured.
 	 */
 	private static function getColorOption(string $optionKey): string {
 		$value = (string) self::getOption($optionKey, '');
@@ -745,7 +755,7 @@ class Options {
 	 *
 	 * Filtered through the `locfinder/pro/pin_icon_url` filter.
 	 *
-	 * @return string  Custom pin icon URL supplied by the Pro add-on, or empty string if Pro is not active.
+	 * @return string Custom pin icon URL supplied by the Pro add-on, or empty string if Pro is not active.
 	 */
 	public static function getPinIconUrl(): string {
 		return (string) apply_filters('locfinder/pro/pin_icon_url', '');
@@ -762,7 +772,7 @@ class Options {
 	 *
 	 * Filtered through the `locfinder/pro/term_pin_styles` filter.
 	 *
-	 * @param  string $taxonomy  The taxonomy to get pin styles for.
+	 * @param  string                                          $taxonomy The taxonomy to get pin styles for.
 	 * @return array<int,array{color?:string,iconUrl?:string}>
 	 */
 	public static function getTermPinStyles(string $taxonomy): array {
@@ -773,7 +783,7 @@ class Options {
 	/**
 	 * Gets where the plugin should enqueue its assets.
 	 *
-	 * @return string  'shortcode_only' or 'all'.
+	 * @return string 'shortcode_only' or 'all'.
 	 */
 	public static function getEnqueueOn(): string {
 		$value = (string) self::getOption('enqueue_on', 'shortcode_only');
@@ -785,7 +795,7 @@ class Options {
 	 *
 	 * Allows the Pro plugin to override the taxonomy through the `locfinder_taxonomy_filter` filter.
 	 *
-	 * @return string  Taxonomy slug, falls back to 'locfinder_category'.
+	 * @return string Taxonomy slug, falls back to 'locfinder_category'.
 	 */
 	public static function getTaxonomyFilter(): string {
 		$value = (string) self::getOption('taxonomy_filter', '');
@@ -796,7 +806,7 @@ class Options {
 	/**
 	 * Gets the configured map height.
 	 *
-	 * @return string  CSS height value, falls back to '60vh' if not configured.
+	 * @return string CSS height value, falls back to '60vh' if not configured.
 	 */
 	public static function getMapHeight(): string {
 		$value = (string) self::getOption('map_height', '');
@@ -806,7 +816,7 @@ class Options {
 	/**
 	 * Gets the configured map minimum height.
 	 *
-	 * @return string  CSS min-height value, falls back to '300px' if not configured.
+	 * @return string CSS min-height value, falls back to '300px' if not configured.
 	 */
 	public static function getMapMinHeight(): string {
 		$value = (string) self::getOption('map_min_height', '');
@@ -821,7 +831,7 @@ class Options {
 	 * layout, a 50/50 split with the results panel for "left" and
 	 * "right" layouts.
 	 *
-	 * @return string  CSS width value, or '' if not configured.
+	 * @return string CSS width value, or '' if not configured.
 	 */
 	public static function getMapWidth(): string {
 		return (string) self::getOption('map_width', '');
@@ -831,7 +841,7 @@ class Options {
 	 * Gets whether auto-fit is enabled, which makes the map automatically
 	 * adjust its bounds to fit all visible markers.
 	 *
-	 * @return bool  True if auto-fit is enabled.
+	 * @return bool True if auto-fit is enabled.
 	 */
 	public static function getAutoFit(): bool {
 		return (bool) self::getOption('enable_auto_fit', true);
@@ -840,7 +850,7 @@ class Options {
 	/**
 	 * Gets whether marker clustering is enabled for the map.
 	 *
-	 * @return bool  True if marker clustering is enabled.
+	 * @return bool True if marker clustering is enabled.
 	 */
 	public static function getClustering(): bool {
 		return (bool) self::getOption('enable_clustering', true);
@@ -849,7 +859,7 @@ class Options {
 	/**
 	 * Gets the maximum zoom level at which marker clustering occurs.
 	 *
-	 * @return int  Max zoom level for clustering, clamped to 1–20.
+	 * @return int Max zoom level for clustering, clamped to 1–20.
 	 */
 	public static function getClusterMaxZoom(): int {
 		return max(1, min(20, (int) self::getOption('cluster_max_zoom', 14)));
@@ -869,7 +879,7 @@ class Options {
 	/**
 	 * Gets the configured cache TTL for geocoding results.
 	 *
-	 * @return int  Cache TTL in seconds, clamped between 0 and YEAR_IN_SECONDS.
+	 * @return int Cache TTL in seconds, clamped between 0 and YEAR_IN_SECONDS.
 	 */
 	public static function getGeocodeCacheTtl(): int {
 		return max(0, min(YEAR_IN_SECONDS, (int) self::getOption('geocode_cache_ttl', WEEK_IN_SECONDS)));
@@ -878,7 +888,7 @@ class Options {
 	/**
 	 * Gets whether the zoom control is shown on the map.
 	 *
-	 * @return bool  True if the zoom control is shown.
+	 * @return bool True if the zoom control is shown.
 	 */
 	public static function getZoomControl(): bool {
 		return (bool) self::getOption('enable_zoom_control', true);
@@ -887,7 +897,7 @@ class Options {
 	/**
 	 * Gets whether the fullscreen control is shown on the map.
 	 *
-	 * @return bool  True if the fullscreen control is shown.
+	 * @return bool True if the fullscreen control is shown.
 	 */
 	public static function getFullscreenControl(): bool {
 		return (bool) self::getOption('enable_fullscreen_control', true);
@@ -896,7 +906,7 @@ class Options {
 	/**
 	 * Gets whether the Street View pegman control is shown on the map.
 	 *
-	 * @return bool  True if the Street View control is shown.
+	 * @return bool True if the Street View control is shown.
 	 */
 	public static function getStreetViewControl(): bool {
 		return (bool) self::getOption('enable_streetview_control', true);
@@ -905,7 +915,7 @@ class Options {
 	/**
 	 * Gets whether the map type control (satellite/terrain toggle) is shown.
 	 *
-	 * @return bool  True if the map type control is shown.
+	 * @return bool True if the map type control is shown.
 	 */
 	public static function getMapTypeControl(): bool {
 		return (bool) self::getOption('enable_maptype_control', true);
@@ -916,7 +926,7 @@ class Options {
 	 *
 	 * Filtered through the `locfinder/pro/map_styles` filter.
 	 *
-	 * @return array<int,array<string,mixed>>  Styles array supplied by the Pro add-on, empty if Pro is not active.
+	 * @return array<int,array<string,mixed>> Styles array supplied by the Pro add-on, empty if Pro is not active.
 	 */
 	public static function getMapStyles(): array {
 		$styles = apply_filters('locfinder/pro/map_styles', []);
@@ -929,7 +939,7 @@ class Options {
 	 * When true, the plugin outputs diagnostic information to the browser console.
 	 * Only passed to the frontend for users with manage_options capability.
 	 *
-	 * @return bool  True if debug logging is enabled.
+	 * @return bool True if debug logging is enabled.
 	 */
 	public static function getDebugMode(): bool {
 		return (bool) self::getOption('enable_debug_mode', false);
@@ -940,7 +950,7 @@ class Options {
 	 *
 	 * If no custom message is set, the default message for the chosen name is used.
 	 *
-	 * @return string  Custom message, or the default for the chosen name.
+	 * @return string Custom message, or the default for the chosen name.
 	 */
 	public static function getNoResultsMessage(): string {
 		$value = (string) self::getOption('no_results_message', '');
@@ -955,7 +965,7 @@ class Options {
 	/**
 	 * Gets the default no-results message for the chosen name.
 	 *
-	 * @return string  Message, e.g. "No programs found."
+	 * @return string Message, e.g. "No programs found."
 	 */
 	public static function getDefaultNoResultsMessage(): string {
 		/* translators: %s: plural name chosen in settings, mid-sentence, e.g. "locations" or "programs" */
@@ -965,7 +975,7 @@ class Options {
 	/**
 	 * Gets the focus outline style applied to interactive elements.
 	 *
-	 * @return string  'browser' or 'high'.
+	 * @return string 'browser' or 'high'.
 	 */
 	public static function getFocusStyle(): string {
 		$value = (string) self::getOption('focus_style', 'browser');
@@ -987,7 +997,7 @@ class Options {
 	/**
 	 * Gets whether the results count is announced to screen readers after a search.
 	 *
-	 * @return bool  True if the results count is announced.
+	 * @return bool True if the results count is announced.
 	 */
 	public static function getAnnounceCount(): bool {
 		return (bool) self::getOption('announce_count', true);
@@ -996,7 +1006,7 @@ class Options {
 	/**
 	 * Gets whether high-contrast pin styles are used.
 	 *
-	 * @return bool  True if high-contrast pin styles are used.
+	 * @return bool True if high-contrast pin styles are used.
 	 */
 	public static function getHighContrastMode(): bool {
 		return (bool) self::getOption('high_contrast_mode', false);
@@ -1005,7 +1015,7 @@ class Options {
 	/**
 	 * Gets whether marker drop animation and other motion is reduced.
 	 *
-	 * @return bool  True if motion is reduced.
+	 * @return bool True if motion is reduced.
 	 */
 	public static function getReducedMotion(): bool {
 		return (bool) self::getOption('reduced_motion', false);
@@ -1014,7 +1024,7 @@ class Options {
 	/**
 	 * Gets whether the map is deferred until the user clicks a button to load it.
 	 *
-	 * @return bool  True if the map is deferred until clicked.
+	 * @return bool True if the map is deferred until clicked.
 	 */
 	public static function getLoadMapOnClick(): bool {
 		return (bool) self::getOption('load_map_on_click', false);
@@ -1023,7 +1033,7 @@ class Options {
 	/**
 	 * Gets the button label shown when the map is deferred via getLoadMapOnClick().
 	 *
-	 * @return string  Button label, falls back to 'Load Map' if not configured.
+	 * @return string Button label, falls back to 'Load Map' if not configured.
 	 */
 	public static function getLoadMapButtonLabel(): string {
 		$value = (string) self::getOption('load_map_button_label', '');
@@ -1107,7 +1117,7 @@ class Options {
 			/* translators: %s: singular name chosen in settings, mid-sentence, e.g. "location" or "program" */
 			'singleMapNoCoordsMessage'  => sprintf(__('No coordinates are set for this %s.', 'locfinder'), self::getItemLabels()['singularLower']),
 			'singleMapLoadErrorMessage' => __('The map could not be loaded.', 'locfinder'),
-			'viewDetailsLabel'          => __('View Details', 'locfinder'),
+			'viewDetailsLabel'          => self::getViewDetailsLabel(),
 			'visitWebsiteLabel'         => __('Visit Website', 'locfinder'),
 			'sendEmailLabel'            => __('Send Email', 'locfinder'),
 			'loadingDetailsMessage'     => __('Loading…', 'locfinder'),

@@ -46,25 +46,26 @@ $atts = shortcode_atts([
 	'default_radius'      => Options::getDefaultRadius(),
 
 	/* Results */
-	'results_layout'   => 'default',
-	'results_position' => 'default',
-	'grid_cols'        => 3,
-	'results_columns'  => 0,
-	'full_width'       => false,
-	'posts_per_page'   => Options::getResultsPerPage(),
-	'show_excerpt'     => false,
-	'show_image'       => false,
-	'show_address'     => true,
-	'show_directions'  => true,
-	'show_phone'       => true,
-	'show_email'       => false,
-	'show_website'     => true,
-	'show_hours'       => false,
-	'show_categories'  => true,
-	'show_open_badge'  => Options::getShowOpenNowBadge(),
-	'title_html_tag'   => 'h2',
-	'order'            => $sortBy === 'date' ? 'DESC' : 'ASC',
-	'orderby'          => $sortByMap[$sortBy] ?? 'post_title',
+	'results_layout'     => 'default',
+	'results_position'   => 'default',
+	'grid_cols'          => 3,
+	'results_columns'    => 0,
+	'full_width'         => false,
+	'posts_per_page'     => Options::getResultsPerPage(),
+	'show_excerpt'       => false,
+	'show_image'         => false,
+	'show_address'       => true,
+	'show_directions'    => true,
+	'show_phone'         => true,
+	'show_email'         => false,
+	'show_website'       => true,
+	'show_hours'         => false,
+	'show_categories'    => true,
+	'show_open_badge'    => Options::getShowOpenNowBadge(),
+	'view_details_label' => '',
+	'title_html_tag'     => 'h2',
+	'order'              => $sortBy === 'date' ? 'DESC' : 'ASC',
+	'orderby'            => $sortByMap[$sortBy] ?? 'post_title',
 
 	/* Map */
 	'pin_color' => Options::getPinColor(),
@@ -128,6 +129,9 @@ $showHours      = filter_var($atts['show_hours'], FILTER_VALIDATE_BOOLEAN);
 $showCategories = filter_var($atts['show_categories'], FILTER_VALIDATE_BOOLEAN);
 $showOpenBadge  = filter_var($atts['show_open_badge'], FILTER_VALIDATE_BOOLEAN);
 
+// Empty falls back to the site setting in Frontend::renderViewDetailsHtml().
+$viewDetailsLabel = sanitize_text_field($atts['view_details_label']);
+
 // Map pin settings.
 $pinColor = sanitize_hex_color($atts['pin_color']) ?: Options::getPinColor();
 
@@ -135,28 +139,29 @@ $pinColor = sanitize_hex_color($atts['pin_color']) ?: Options::getPinColor();
 $id = wp_unique_id('locfinder-');
 
 $config = [
-	'instanceId'      => $id,
-	'resultsLayout'   => $resultsLayout,
-	'resultsPosition' => $resultsPosition,
-	'resultsColumns'  => $resultsColumns,
-	'gridCols'        => $gridCols,
-	'titleHtmlTag'    => $titleHtmlTag,
-	'order'           => $order,
-	'orderby'         => $orderby,
-	'pinColor'        => $pinColor,
-	'postsPerPage'    => $postsPerPage,
-	'showExcerpt'     => $showExcerpt,
-	'showImage'       => $showImage,
-	'showAddress'     => $showAddress,
-	'showDirections'  => $showDirections,
-	'showPhone'       => $showPhone,
-	'showEmail'       => $showEmail,
-	'showWebsite'     => $showWebsite,
-	'showHours'       => $showHours,
-	'showCategories'  => $showCategories,
-	'showOpenBadge'   => $showOpenBadge,
-	'taxonomy'        => $requestedTaxonomy,
-	'termPinStyles'   => Options::getTermPinStyles($requestedTaxonomy),
+	'instanceId'       => $id,
+	'resultsLayout'    => $resultsLayout,
+	'resultsPosition'  => $resultsPosition,
+	'resultsColumns'   => $resultsColumns,
+	'gridCols'         => $gridCols,
+	'titleHtmlTag'     => $titleHtmlTag,
+	'order'            => $order,
+	'orderby'          => $orderby,
+	'pinColor'         => $pinColor,
+	'postsPerPage'     => $postsPerPage,
+	'showExcerpt'      => $showExcerpt,
+	'showImage'        => $showImage,
+	'showAddress'      => $showAddress,
+	'showDirections'   => $showDirections,
+	'showPhone'        => $showPhone,
+	'showEmail'        => $showEmail,
+	'showWebsite'      => $showWebsite,
+	'showHours'        => $showHours,
+	'showCategories'   => $showCategories,
+	'showOpenBadge'    => $showOpenBadge,
+	'viewDetailsLabel' => $viewDetailsLabel,
+	'taxonomy'         => $requestedTaxonomy,
+	'termPinStyles'    => Options::getTermPinStyles($requestedTaxonomy),
 ];
 ?>
 
@@ -274,8 +279,8 @@ $config = [
 				 * the array with its own get_terms() call against $requestedTaxonomy
 				 * when the license is active and the taxonomy is valid.
 				 *
-				 * @param WP_Term[]|WP_Error $terms              Category terms.
-				 * @param string             $requestedTaxonomy  Raw taxonomy slug requested for this instance.
+				 * @param WP_Term[]|WP_Error $terms             Category terms.
+				 * @param string             $requestedTaxonomy Raw taxonomy slug requested for this instance.
 				 */
 				$terms = apply_filters('locfinder_category_dropdown_terms', $terms, $requestedTaxonomy);
 

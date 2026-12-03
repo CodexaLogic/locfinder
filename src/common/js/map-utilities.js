@@ -404,9 +404,14 @@ export async function initMap(config = {}) {
 			? `<div class="lf-marker-info__address">${escapeHtml(data.address)}</div>`
 			: "";
 
-		const viewDetailsLink = marker.permalink
+		// Server markup wins, including "" (a filter removed the link).
+		const hasServerViewDetails = typeof data.viewDetailsHtml === "string";
+		const fallbackViewDetailsLink = marker.permalink
 			? `<div class="locfinder-location__view-details"><a href="${escapeUrl(marker.permalink)}"${permalinkTargetAttrs}>${escapeHtml(viewDetailsLabel)}${resultLinkTarget === "new" ? '<span class="screen-reader-text"> (opens in a new tab)</span>' : ""}</a></div>`
 			: "";
+		const viewDetailsLink = hasServerViewDetails
+			? data.viewDetailsHtml
+			: fallbackViewDetailsLink;
 
 		infoWindow.setContent(
 			`<div class="lf-marker-info">

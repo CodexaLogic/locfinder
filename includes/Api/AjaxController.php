@@ -112,6 +112,7 @@ class AjaxController {
 		$showHours         = isset($_POST['show_hours']) ? filter_var(wp_unslash($_POST['show_hours']), FILTER_VALIDATE_BOOLEAN)   : false;
 		$showOpenBadge     = isset($_POST['show_open_badge']) ? filter_var(wp_unslash($_POST['show_open_badge']), FILTER_VALIDATE_BOOLEAN) : Options::getShowOpenNowBadge();
 		$showCategories    = isset($_POST['show_categories']) ? filter_var(wp_unslash($_POST['show_categories']), FILTER_VALIDATE_BOOLEAN) : true;
+		$viewDetailsLabel  = mb_substr(sanitize_text_field(wp_unslash($_POST['view_details_label'] ?? '')), 0, 80, 'UTF-8');
 		$keyword           = self::normalizeSearchTerm(sanitize_text_field(wp_unslash($_POST['filter_post_title'] ?? '')));
 		$filterCategory    = absint($_POST['filter_category'] ?? 0);
 		$radius            = max(0.0, min(self::MAX_RADIUS, (float) sanitize_text_field(wp_unslash($_POST['filter_radius'] ?? ''))));
@@ -408,13 +409,14 @@ class AjaxController {
 			$openBadgeHtml = ($showOpenBadge && !empty($hours)) ? Frontend::renderOpenNowBadge($hours) : '';
 			$terms         = $termsByPost[$postId] ?? [];
 			$locationInfo  = $frontend->getLocationInfo($postId, $taxonomy, $contacts, $terms, $hours, [
-				'address'    => $showAddress,
-				'directions' => $showDirections,
-				'phone'      => $showPhone,
-				'email'      => $showEmail,
-				'website'    => $showWebsite,
-				'hours'      => $showHours,
-				'categories' => $showCategories,
+				'address'          => $showAddress,
+				'directions'       => $showDirections,
+				'phone'            => $showPhone,
+				'email'            => $showEmail,
+				'website'          => $showWebsite,
+				'hours'            => $showHours,
+				'categories'       => $showCategories,
+				'viewDetailsLabel' => $viewDetailsLabel,
 			]);
 
 			$hasAnyData = ($addressData[$postId] ?? '') !== ''
@@ -467,9 +469,9 @@ class AjaxController {
 			 * wants to add a 'distance' key, or any other additional field, to
 			 * the result payload.
 			 *
-			 * @param array   $item  The result item.
-			 * @param WP_Post $post  The location's post object.
-			 * @param array   $geo   ['lat' => float|null, 'lng' => float|null, 'distance' => float|null].
+			 * @param array   $item The result item.
+			 * @param WP_Post $post The location's post object.
+			 * @param array   $geo  ['lat' => float|null, 'lng' => float|null, 'distance' => float|null].
 			 */
 			$posts[] = apply_filters('locfinder_result_item', $item, $post, $geo);
 		}
@@ -505,12 +507,13 @@ class AjaxController {
 	 */
 	public function getLocationDetails(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Public read-only endpoint, same rationale as getLocationResults(). See that method's docblock.
-		$postId         = absint($_POST['post_id'] ?? 0);
-		$showAddress    = isset($_POST['show_address']) ? filter_var(wp_unslash($_POST['show_address']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showDirections = isset($_POST['show_directions']) ? filter_var(wp_unslash($_POST['show_directions']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showPhone      = isset($_POST['show_phone']) ? filter_var(wp_unslash($_POST['show_phone']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showWebsite    = isset($_POST['show_website']) ? filter_var(wp_unslash($_POST['show_website']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showOpenBadge  = isset($_POST['show_open_badge']) ? filter_var(wp_unslash($_POST['show_open_badge']), FILTER_VALIDATE_BOOLEAN) : Options::getShowOpenNowBadge();
+		$postId           = absint($_POST['post_id'] ?? 0);
+		$showAddress      = isset($_POST['show_address']) ? filter_var(wp_unslash($_POST['show_address']), FILTER_VALIDATE_BOOLEAN) : true;
+		$showDirections   = isset($_POST['show_directions']) ? filter_var(wp_unslash($_POST['show_directions']), FILTER_VALIDATE_BOOLEAN) : true;
+		$showPhone        = isset($_POST['show_phone']) ? filter_var(wp_unslash($_POST['show_phone']), FILTER_VALIDATE_BOOLEAN) : true;
+		$showWebsite      = isset($_POST['show_website']) ? filter_var(wp_unslash($_POST['show_website']), FILTER_VALIDATE_BOOLEAN) : true;
+		$showOpenBadge    = isset($_POST['show_open_badge']) ? filter_var(wp_unslash($_POST['show_open_badge']), FILTER_VALIDATE_BOOLEAN) : Options::getShowOpenNowBadge();
+		$viewDetailsLabel = mb_substr(sanitize_text_field(wp_unslash($_POST['view_details_label'] ?? '')), 0, 80, 'UTF-8');
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if (!self::checkRateLimit()) {
 			wp_send_json_error(['message' => __('Too many requests, please slow down.', 'locfinder')], 429);
@@ -534,11 +537,12 @@ class AjaxController {
 
 		$frontend = new Frontend();
 		$parts    = $frontend->getLocationDetailParts($postId, $contacts, $hours, [
-			'address'    => $showAddress,
-			'directions' => $showDirections,
-			'phone'      => $showPhone,
-			'website'    => $showWebsite,
-			'openBadge'  => $showOpenBadge,
+			'address'          => $showAddress,
+			'directions'       => $showDirections,
+			'phone'            => $showPhone,
+			'website'          => $showWebsite,
+			'openBadge'        => $showOpenBadge,
+			'viewDetailsLabel' => $viewDetailsLabel,
 		]);
 
 		wp_send_json_success($parts);
@@ -556,17 +560,17 @@ class AjaxController {
 	 * query. This keeps the map query self-contained and is only incurred on
 	 * a cold cache.
 	 *
-	 * @param  string     $requestedTaxonomy  Requested taxonomy, e.g. 'locfinder_category'.
-	 * @param  string     $keyword            Keyword search term.
-	 * @param  int        $filterCategory     Term ID to filter by, 0 for none.
-	 * @param  bool       $hasAddress         Whether a search center is active (address selected).
-	 * @param  float|null $radius             Search radius, or null for "any distance" (no cutoff, sorted by
-	 *                                        proximity anyway). Ignored when $hasAddress is false. See
-	 *                                        LocationRepository::getLocationsInRadius() for why null and not
-	 *                                        an arbitrarily large stand-in value.
-	 * @param  float|null $lat                Search center latitude, ignored when $hasAddress is false.
-	 * @param  float|null $lng                Search center longitude, ignored when $hasAddress is false.
-	 * @param  string     $unit               Distance unit, 'mi' or 'km'.
+	 * @param  string                                                               $requestedTaxonomy Requested taxonomy, e.g. 'locfinder_category'.
+	 * @param  string                                                               $keyword           Keyword search term.
+	 * @param  int                                                                  $filterCategory    Term ID to filter by, 0 for none.
+	 * @param  bool                                                                 $hasAddress        Whether a search center is active (address selected).
+	 * @param  float|null                                                           $radius            Search radius, or null for "any distance" (no cutoff, sorted by
+	 *                                                                                                 proximity anyway). Ignored when $hasAddress is false. See
+	 *                                                                                                 LocationRepository::getLocationsInRadius() for why null and not
+	 *                                                                                                 an arbitrarily large stand-in value.
+	 * @param  float|null                                                           $lat               Search center latitude, ignored when $hasAddress is false.
+	 * @param  float|null                                                           $lng               Search center longitude, ignored when $hasAddress is false.
+	 * @param  string                                                               $unit              Distance unit, 'mi' or 'km'.
 	 * @return array{postIds:int[],geoData:array<int,array{lat:?float,lng:?float}>}
 	 */
 	private function getMapLocationIds(
@@ -703,10 +707,10 @@ class AjaxController {
 	 * rest of this class depends on, so those three are reapplied after the
 	 * filter runs rather than trusted from its return value.
 	 *
-	 * @param  array  $queryArgs   Filtered WP_Query args.
-	 * @param  string $postType    The only permitted post type.
-	 * @param  string $postStatus  The only permitted post status.
-	 * @return array               Args with the non-negotiable keys restored.
+	 * @param  array  $queryArgs  Filtered WP_Query args.
+	 * @param  string $postType   The only permitted post type.
+	 * @param  string $postStatus The only permitted post status.
+	 * @return array  Args with the non-negotiable keys restored.
 	 */
 	private static function lockQueryArgs(array $queryArgs, string $postType, string $postStatus): array {
 		$queryArgs['post_type']   = $postType;
@@ -722,7 +726,7 @@ class AjaxController {
 	 * Deliberately distinct from an empty locationInfo caused by every
 	 * visibility toggle being off, that case should render nothing.
 	 *
-	 * @return string  Fallback HTML for an entry with no underlying data.
+	 * @return string Fallback HTML for an entry with no underlying data.
 	 */
 	private static function getNoInfoHtml(): string {
 		return '<div class="locfinder-result__no-info">' . esc_html__('No details available.', 'locfinder') . '</div>';
@@ -808,7 +812,7 @@ class AjaxController {
 	 * to their ASCII representations to improve search matching.
 	 *
 	 * @param  string $keyword Raw  search term.
-	 * @return string  Search term with typographic characters normalized to ASCII.
+	 * @return string Search term with typographic characters normalized to ASCII.
 	 */
 	private static function normalizeSearchTerm(string $keyword): string {
 		return strtr($keyword, [

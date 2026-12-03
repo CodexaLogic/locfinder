@@ -161,6 +161,9 @@ function normalizeConfig(raw = {}) {
 		showOpenBadge: Boolean(
 			raw.showOpenBadge ?? raw.show_open_badge ?? true
 		),
+		viewDetailsLabel: String(
+			raw.viewDetailsLabel ?? raw.view_details_label ?? ""
+		),
 		taxonomy: String(raw.taxonomy ?? "locfinder_category"),
 		termPinStyles:
 			raw.termPinStyles && typeof raw.termPinStyles === "object"
@@ -614,6 +617,7 @@ function initLocfinderInstance(root) {
 			"show_open_badge",
 			instanceConfig.showOpenBadge ? "1" : "0"
 		);
+		formData.set("view_details_label", instanceConfig.viewDetailsLabel);
 		formData.set("taxonomy", String(instanceConfig.taxonomy));
 
 		if (!formData.has("paged")) {
@@ -1057,6 +1061,7 @@ function initLocfinderInstance(root) {
 			"show_open_badge",
 			instanceConfig.showOpenBadge ? "1" : "0"
 		);
+		formData.set("view_details_label", instanceConfig.viewDetailsLabel);
 
 		const res = await fetch(ajaxUrl, {
 			method: "POST",
@@ -1179,7 +1184,10 @@ function initLocfinderInstance(root) {
 				mapStyles: Array.isArray(config.mapStyles)
 					? config.mapStyles
 					: [],
-				viewDetailsLabel: config.viewDetailsLabel || "View details",
+				viewDetailsLabel:
+					instanceConfig.viewDetailsLabel ||
+					config.viewDetailsLabel ||
+					"View details",
 				loadingLabel: config.loadingDetailsMessage || "Loading…",
 				resultLinkTarget,
 				onMarkerClick: (postId) =>

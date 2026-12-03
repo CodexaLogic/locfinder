@@ -5,6 +5,9 @@ node_modules
 build
 packaged
 
+# Local working files, not part of the plugin
+Claude outputs
+
 # Generated / not ours to reformat
 package-lock.json
 
