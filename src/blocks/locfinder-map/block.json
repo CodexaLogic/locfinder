@@ -43,6 +43,7 @@
 		"showOpenBadge": { "type": "boolean" },
 		"showCategories": { "type": "boolean", "default": true },
 		"viewDetailsLabel": { "type": "string", "default": "" },
+		"linkTitle": { "type": "boolean", "default": true },
 		"taxonomy": { "type": "string", "default": "" }
 	},
 	"textdomain": "locfinder",

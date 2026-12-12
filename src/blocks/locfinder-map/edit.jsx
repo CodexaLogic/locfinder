@@ -164,6 +164,7 @@ export default function Edit({ attributes, setAttributes }) {
 		pinColor,
 		taxonomy,
 		viewDetailsLabel,
+		linkTitle,
 	} = attributes;
 
 	const effectiveLayout =
@@ -617,6 +618,18 @@ export default function Edit({ attributes, setAttributes }) {
 							)}
 						/>
 					)}
+
+					<ToggleControl
+						label={__("Link Title", "locfinder")}
+						help={__(
+							"Link each result's title to its details page.",
+							"locfinder"
+						)}
+						checked={linkTitle ?? true}
+						onChange={(value) =>
+							setAttributes({ linkTitle: value })
+						}
+					/>
 
 					<TextControl
 						label={__("View Details Label", "locfinder")}

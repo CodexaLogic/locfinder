@@ -31,6 +31,17 @@ if (!defined('ABSPATH')) {
 class Admin {
 
 	/**
+	 * The Pro badge's padlock. The same drawing as LockIcon in
+	 * ProUpsell.jsx and Codexa Blocks' Pro note.
+	 *
+	 * @var string
+	 */
+	private const LOCK_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">'
+		. '<path d="M9.25 11.1H7.75C7.47386 11.1 7.25 11.3239 7.25 11.6V17.6C7.25 17.8761 7.47386 18.1 7.75 18.1H16.25C16.5261 18.1 16.75 17.8761 16.75 17.6V11.6C16.75 11.3239 16.5261 11.1 16.25 11.1H14.75M9.25 11.1V7.85C9.25 6.33122 10.4812 5.1 12 5.1C13.5188 5.1 14.75 6.33122 14.75 7.85V11.1M9.25 11.1H14.75" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
+		. '<path d="M16.25 18.1H7.75C7.47386 18.1 7.25 17.8761 7.25 17.6V11.6C7.25 11.3239 7.47386 11.1 7.75 11.1H16.25C16.5261 11.1 16.75 11.3239 16.75 11.6V17.6C16.75 17.8761 16.5261 18.1 16.25 18.1Z" fill="currentColor"/>'
+		. '</svg>';
+
+	/**
 	 * Ordered settings pages.
 	 *
 	 * @var array<int,Base>
@@ -423,17 +434,16 @@ class Admin {
 	}
 
 	/**
-	 * Renders a Pro upsell for a locked feature.
-	 *
-	 * Shows an optional description, then the Pro badge, a short title, and a
-	 * "Learn more" link on one line.
+	 * Renders a Pro note: the Pro badge and a short title, then an optional
+	 * description and a "Learn more" link. Shown only where Pro hasn't added
+	 * its own field. The same markup as ProUpsell.jsx in the editor.
 	 *
 	 * @param array $args {
 	 *     Optional. Display arguments.
 	 *
-	 *     @type string $title       Short phrase next to the badge, e.g. "Style your map".
-	 *     @type string $description Longer explanation of the feature, shown above the badge. Default empty.
-	 *     @type string $url         Upgrade URL. Empty hides the link.
+	 *     @type string $title       Short phrase next to the badge, e.g. "Style your map". Default 'Available in Pro'.
+	 *     @type string $description What the feature does, below the badge. Default empty.
+	 *     @type string $url         Pro's URL. Empty hides the link.
 	 *     @type string $badgeLabel  Badge text. Default 'Pro'.
 	 *     @type string $linkText    Link text before the arrow. Default 'Learn more'.
 	 * }
@@ -451,27 +461,27 @@ class Admin {
 		$description = (string) $args['description'];
 		$url         = (string) $args['url'];
 
-		$html = $description !== ''
-			? sprintf('<p class="description">%s</p>', esc_html($description))
-			: '';
+		$html = sprintf(
+			'<div class="locfinder-pro-note__line"><span class="locfinder-pro-badge">%1$s%2$s</span><span class="locfinder-pro-note__text">%3$s</span></div>',
+			self::LOCK_ICON,
+			esc_html((string) $args['badgeLabel']),
+			esc_html((string) $args['title'])
+		);
 
-		$link = $url !== ''
-			? sprintf(
+		if ($description !== '') {
+			$html .= sprintf('<p class="locfinder-pro-note__description">%s</p>', esc_html($description));
+		}
+
+		if ($url !== '') {
+			$html .= sprintf(
 				'<a class="locfinder-pro-note__link" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s<span class="screen-reader-text"> %3$s</span><span aria-hidden="true">&rarr;</span></a>',
 				esc_url($url),
 				esc_html((string) $args['linkText']),
 				esc_html__('(opens in a new tab)', 'locfinder')
-			)
-			: '';
+			);
+		}
 
-		$html .= sprintf(
-			'<div class="locfinder-pro-note"><span class="locfinder-pro-badge"><span class="dashicons dashicons-lock" aria-hidden="true"></span>%1$s</span><span class="locfinder-pro-note__text">%2$s</span>%3$s</div>',
-			esc_html((string) $args['badgeLabel']),
-			esc_html((string) $args['title']),
-			$link
-		);
-
-		echo wp_kses($html, [
+		echo wp_kses('<div class="locfinder-pro-note">' . $html . '</div>', [
 			'p'    => ['class' => true],
 			'div'  => ['class' => true],
 			'span' => ['class' => true, 'aria-hidden' => true],
@@ -480,6 +490,21 @@ class Admin {
 				'class'  => true,
 				'target' => true,
 				'rel'    => true,
+			],
+			'svg'  => [
+				'xmlns'       => true,
+				'viewbox'     => true,
+				'width'       => true,
+				'height'      => true,
+				'aria-hidden' => true,
+				'focusable'   => true,
+			],
+			'path' => [
+				'd'             => true,
+				'fill'          => true,
+				'stroke'        => true,
+				'stroke-width'  => true,
+				'vector-effect' => true,
 			],
 		]);
 	}

@@ -63,6 +63,7 @@ $atts = shortcode_atts([
 	'show_categories'    => true,
 	'show_open_badge'    => Options::getShowOpenNowBadge(),
 	'view_details_label' => '',
+	'link_title'         => true,
 	'title_html_tag'     => 'h2',
 	'order'              => $sortBy === 'date' ? 'DESC' : 'ASC',
 	'orderby'            => $sortByMap[$sortBy] ?? 'post_title',
@@ -131,6 +132,7 @@ $showOpenBadge  = filter_var($atts['show_open_badge'], FILTER_VALIDATE_BOOLEAN);
 
 // Empty falls back to the site setting in Frontend::renderViewDetailsHtml().
 $viewDetailsLabel = sanitize_text_field($atts['view_details_label']);
+$linkTitle        = filter_var($atts['link_title'], FILTER_VALIDATE_BOOLEAN);
 
 // Map pin settings.
 $pinColor = sanitize_hex_color($atts['pin_color']) ?: Options::getPinColor();
@@ -160,6 +162,7 @@ $config = [
 	'showCategories'   => $showCategories,
 	'showOpenBadge'    => $showOpenBadge,
 	'viewDetailsLabel' => $viewDetailsLabel,
+	'linkTitle'        => $linkTitle,
 	'taxonomy'         => $requestedTaxonomy,
 	'termPinStyles'    => Options::getTermPinStyles($requestedTaxonomy),
 ];

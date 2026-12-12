@@ -221,6 +221,12 @@ $proRequired = __('Available with the Pro add-on', 'locfinder');
 					<td><code>view_details_label="See Location"</code></td>
 				</tr>
 				<tr>
+					<td><code>link_title</code></td>
+					<td>1</td>
+					<td><?php esc_html_e('Link each result\'s title to its details page.', 'locfinder'); ?></td>
+					<td><code>link_title="0"</code></td>
+				</tr>
+				<tr>
 					<td><code>show_open_badge</code></td>
 					<td><?php echo esc_html($siteSetting); ?></td>
 					<td>

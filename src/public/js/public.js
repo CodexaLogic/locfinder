@@ -164,6 +164,7 @@ function normalizeConfig(raw = {}) {
 		viewDetailsLabel: String(
 			raw.viewDetailsLabel ?? raw.view_details_label ?? ""
 		),
+		linkTitle: Boolean(raw.linkTitle ?? raw.link_title ?? true),
 		taxonomy: String(raw.taxonomy ?? "locfinder_category"),
 		termPinStyles:
 			raw.termPinStyles && typeof raw.termPinStyles === "object"
@@ -316,6 +317,24 @@ function initLocfinderInstance(root) {
 	 */
 	function clearLatLng() {
 		setLatLng(null, null);
+	}
+
+	/**
+	 * Renders a result title, linked or plain per the instance setting.
+	 *
+	 * @param   {Object} post - Result item.
+	 * @returns {string}      Title markup.
+	 */
+	function renderResultTitle(post) {
+		const title = escapeHtml(post.postTitle);
+
+		if (!instanceConfig.linkTitle) {
+			return title;
+		}
+
+		const isNewTab = resultLinkTarget === "new";
+
+		return `<a href="${escapeUrl(post.permalink)}"${isNewTab ? ' target="_blank" rel="noopener"' : ""}>${title}${isNewTab ? '<span class="screen-reader-text"> (opens in a new tab)</span>' : ""}</a>`;
 	}
 
 	/**
@@ -767,7 +786,7 @@ function initLocfinderInstance(root) {
 				${thumbnailHtml}
 				<div class="locfinder-result__body">
 					<div class="locfinder-result__title-row">
-						${post.postTitle ? `<${instanceConfig.titleHtmlTag} class="locfinder-result__title"><a href="${escapeUrl(post.permalink)}"${resultLinkTarget === "new" ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(post.postTitle)}${resultLinkTarget === "new" ? '<span class="screen-reader-text"> (opens in a new tab)</span>' : ""}</a></${instanceConfig.titleHtmlTag}>` : ""}
+						${post.postTitle ? `<${instanceConfig.titleHtmlTag} class="locfinder-result__title">${renderResultTitle(post)}</${instanceConfig.titleHtmlTag}>` : ""}
 						${post.openBadgeHtml || ""}
 					</div>
 					${typeof post.distance === "number" ? `<div class="locfinder-result__distance">${formatDistance(post.distance, unit)}</div>` : ""}

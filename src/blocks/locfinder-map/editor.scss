@@ -5,6 +5,16 @@
  * Editor-only styles for the Location Finder block.
  */
 
+// Match the spacing WordPress gives sidebar controls, so the next
+// control doesn't sit against the upsell.
+.locfinder-pro-upsell {
+	margin-block-end: 24px;
+
+	&:last-child {
+		margin-block-end: 8px;
+	}
+}
+
 .locfinder-block {
 	border: 1px dashed var(--locfinder-gray-300);
 	border-radius: var(--locfinder-radius-md);

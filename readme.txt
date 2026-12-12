@@ -5,8 +5,8 @@ Tags: store locator, location finder, resource directory, business directory, go
 
 Requires at least: 6.5
 Requires PHP:      8.0
-Tested up to:      7.1
-Stable tag:        1.5.0
+Tested up to:      7.2
+Stable tag:        1.6.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,13 @@ Yes. Use the `locfinder` text domain and place translation files in the `/langua
 8. The Location Finder block in the WordPress editor, with every display option easily configurable.
 
 == Changelog ==
+
+= 1.6.0 =
+* New: Choose whether each result's title links to its details page, with the block's "Link Title" setting or the shortcode's `link_title` argument. Titles stay linked unless you turn it off.
+* Improved: Pro feature notes show the Pro badge and title first, then the description and a "Learn more" link.
+* Improved: The Pro badge's padlock is now a sharper SVG icon.
+* Improved: In the block editor, Pro notes use the editor's color and leave space before the next setting.
+* Improved: Every folder in the plugin has an index.php file, so a folder's contents can't be listed in a browser.
 
 = 1.5.0 =
 * New: Change the "View Details" button text for the whole site in Settings → Results.
