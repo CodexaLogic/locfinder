@@ -196,7 +196,7 @@ class MapDisplay extends Base {
 	}
 
 	/**
-	 * Renders the Pro upsell notice for a locked Map Display field.
+	 * Renders the Pro note for a Map Display field that only Pro provides.
 	 *
 	 * If the Pro add-on is active, its own renderer takes over via the
 	 * 'locfinder/pro/render_map_display_fields' action; otherwise this
@@ -206,7 +206,7 @@ class MapDisplay extends Base {
 	 * @param array $args {
 	 *     Optional. Display arguments.
 	 *
-	 *     @type string $context Which locked field this is for ('map_style',
+	 *     @type string $context Which Pro field this is for ('map_style',
 	 *                            'pin_icon'). Selects the message text.
 	 * }
 	 * @return void

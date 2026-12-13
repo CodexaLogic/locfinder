@@ -43,21 +43,21 @@ class Autoloader {
 	 * Strips the root namespace prefix, converts namespace separators to
 	 * directory separators, and requires the resulting file path.
 	 *
-	 * @param  string $class  Fully-qualified class name.
+	 * @param  string $className Fully-qualified class name.
 	 * @return void
 	 */
-	private static function load(string $class): void {
-		if (strncmp($class, self::NAMESPACE_PREFIX, strlen(self::NAMESPACE_PREFIX)) !== 0) {
+	private static function load(string $className): void {
+		if (strncmp($className, self::NAMESPACE_PREFIX, strlen(self::NAMESPACE_PREFIX)) !== 0) {
 			return;
 		}
 
 		// Restrict class names to expected namespace characters before resolving the file path.
-		if (!preg_match('/^[A-Za-z0-9_\\\\]+$/', $class)) {
+		if (!preg_match('/^[A-Za-z0-9_\\\\]+$/', $className)) {
 			return;
 		}
 
 		$baseDir  = LOCFINDER_DIR . 'includes/';
-		$relative = substr($class, strlen(self::NAMESPACE_PREFIX));
+		$relative = substr($className, strlen(self::NAMESPACE_PREFIX));
 		$file     = $baseDir . str_replace('\\', DIRECTORY_SEPARATOR, $relative) . '.php';
 
 		if (is_file($file)) {

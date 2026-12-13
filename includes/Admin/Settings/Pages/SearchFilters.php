@@ -180,7 +180,7 @@ class SearchFilters extends Base {
 	 *
 	 * If the Pro add-on is active, its own fields render via the
 	 * 'locfinder/pro/render_search_filters_fields' action; otherwise this
-	 * renders a generic proUpsell() notice for the locked custom-radius field.
+	 * renders a generic proUpsell() notice for Pro's custom radius field.
 	 *
 	 * @return void
 	 */
