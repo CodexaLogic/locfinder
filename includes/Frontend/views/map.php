@@ -271,7 +271,8 @@ $config = [
 				</select>
 			<?php endif; ?>
 
-			<?php if ($categorySearch) :
+			<?php
+			if ($categorySearch) :
 				$terms = get_terms(['taxonomy' => 'locfinder_category', 'hide_empty' => true]);
 
 				/**
@@ -296,7 +297,7 @@ $config = [
 
 					$orderedTerms = [];
 					$flattenTerms = function (int $parentId, int $depth) use (&$flattenTerms, &$orderedTerms, $termsByParent): void {
-						if(empty($termsByParent[$parentId])) {
+						if (empty($termsByParent[$parentId])) {
 							return;
 						}
 						foreach ($termsByParent[$parentId] as $term) {
@@ -316,16 +317,19 @@ $config = [
 						aria-label="<?php echo esc_attr($categoryLabel); ?>"
 					>
 						<option value="0"><?php echo esc_html($allCategoriesText); ?></option>
-						<?php foreach ($orderedTerms as $item) :
+						<?php
+						foreach ($orderedTerms as $item) :
 							$term   = $item['term'];
 							$depth  = $item['depth'];
 							$prefix = $depth > 0 ? str_repeat("\u{00A0}\u{00A0}\u{00A0}", $depth) . "\u{2013} " : '';
-						?>
+							?>
 							<option value="<?php echo esc_attr($term->term_id); ?>"><?php echo esc_html($prefix . $term->name); ?></option>
 						<?php endforeach; ?>
 					</select>
-				<?php endif;
-			endif; ?>
+					<?php
+				endif;
+			endif;
+			?>
 
 			<?php if ($hasSearchFields) : ?>
 				<button type="submit" class="locfinder-form__submit" aria-label="<?php echo esc_attr($searchButtonLabel); ?>">

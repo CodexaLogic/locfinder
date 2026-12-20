@@ -24,15 +24,15 @@ class FieldRenderer {
 	 *
 	 * @param  string $optionKey   The option key.
 	 * @param  string $label       Label for screen readers.
-	 * @param  string $default     Default hex color.
+	 * @param  string $fallback    Default hex color.
 	 * @param  string $optionName  The calling page's option name from $this->getOptionName().
 	 * @return void
 	 */
-	public static function colorControl(string $optionKey, string $label, string $default, string $optionName): void {
+	public static function colorControl(string $optionKey, string $label, string $fallback, string $optionName): void {
 		$options = get_option($optionName, []);
 		$options = is_array($options) ? $options : [];
 		$name    = $optionName . '[' . $optionKey . ']';
-		$value   = (string) ($options[$optionKey] ?? $default);
+		$value   = (string) ($options[$optionKey] ?? $fallback);
 
 		printf(
 			'<div class="locfinder-color-field">
@@ -66,7 +66,7 @@ class FieldRenderer {
 		$savedUrl = isset($options[$urlOptionKey]) ? (string) $options[$urlOptionKey] : '';
 		$savedId  = isset($options[$idOptionKey])  ? absint($options[$idOptionKey])   : 0;
 		$nameUrl  = $optionName . '[' . $urlOptionKey . ']';
-		$nameId   = $optionName . '[' . $idOptionKey  . ']';
+		$nameId   = $optionName . '[' . $idOptionKey . ']';
 
 		// Only seed the preview URL if we have a valid attachment ID and a valid URL.
 		$displayUrl = ($savedId > 0 && preg_match('#^https?://#i', $savedUrl)) ? $savedUrl : '';

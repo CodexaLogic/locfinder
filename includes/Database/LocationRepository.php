@@ -479,9 +479,9 @@ class LocationRepository {
 
 		$result = $wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO %i (location_id, contact_type, value)
+				'INSERT INTO %i (location_id, contact_type, value)
 				VALUES (%d, %s, %s)
-				ON DUPLICATE KEY UPDATE value = VALUES(value)",
+				ON DUPLICATE KEY UPDATE value = VALUES(value)',
 				$this->contactsTable,
 				$locationId,
 				$contactType,

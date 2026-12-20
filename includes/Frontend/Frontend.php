@@ -81,8 +81,9 @@ class Frontend {
 
 		$rendered = true;
 
-		$noticeStyle = 'margin-top:var(--locfinder-space-5);box-sizing:border-box;width:100%;max-width:64rem;'
-			. 'margin-bottom:var(--locfinder-space-5);padding:var(--locfinder-space-5);'
+		// Centered like the search form under it.
+		$noticeStyle = 'box-sizing:border-box;width:100%;max-width:64rem;'
+			. 'margin-block:var(--locfinder-space-5);margin-inline:auto;padding:var(--locfinder-space-5);'
 			. 'border:var(--locfinder-border-muted);border-radius:var(--locfinder-radius-xl);'
 			. 'background:var(--locfinder-bg);box-shadow:var(--locfinder-shadow-lg);'
 			. 'color:var(--locfinder-body);';
@@ -614,7 +615,7 @@ class Frontend {
 			return '';
 		}
 
-		$destination = urlencode($lat . ',' . $lng);
+		$destination = rawurlencode($lat . ',' . $lng);
 		$url         = 'https://www.google.com/maps/dir/?api=1&destination=' . $destination;
 
 		return '<div class="locfinder-location__directions">'
@@ -820,6 +821,8 @@ class Frontend {
 			return '';
 		}
 
+		// The template's tags read the global post, so it's swapped and restored below.
+		// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited
 		global $post;
 		$locfinder_originalPost = $post;
 		$post                   = get_post($post_id);
@@ -879,7 +882,7 @@ class Frontend {
 					<header class="entry-header locfinder-single__header">
 						<div class="locfinder-result__title-row">
 							<h1 class="entry-title locfinder-single__title"><?php the_title(); ?></h1>
-							<?php echo wp_kses_post(Frontend::renderOpenNowBadge($locfinder_hours)); ?>
+							<?php echo wp_kses_post(self::renderOpenNowBadge($locfinder_hours)); ?>
 						</div>
 						<?php if (!empty($locfinder_address)) : ?>
 							<p class="locfinder-single__address"><?php echo esc_html($locfinder_address); ?></p>
@@ -935,6 +938,7 @@ class Frontend {
 		$locfinder_html = (string) ob_get_clean();
 
 		$post = $locfinder_originalPost;
+		// phpcs:enable WordPress.WP.GlobalVariablesOverride.Prohibited
 		if ($post) {
 			setup_postdata($post);
 		} else {
@@ -969,7 +973,7 @@ class Frontend {
 			'title' => sprintf(__('Single %s', 'locfinder'), $names['singular']),
 			/* translators: %s: singular name chosen in settings, mid-sentence, e.g. "location" or "program" */
 			'description' => sprintf(__('Displays a single %s.', 'locfinder'), $names['singularLower']),
-			'content'     => (string) file_get_contents($templateFile),
+			'content'     => (string) file_get_contents($templateFile), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local file in the plugin.
 			'post_types'  => ['locfinder_location'],
 		]);
 	}

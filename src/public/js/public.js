@@ -16,7 +16,24 @@ import {
 	parseBool,
 	querySelector,
 	querySelectorAll,
+	toLatLng,
 } from "@common/utils.js";
+
+/** Wait after the last resize before measuring the scrollbar, in ms. */
+const RESIZE_DELAY = 150;
+
+/** Wait after the last keystroke in the address field, in ms. */
+const TYPING_DELAY = 300;
+
+/** Space kept above the results when scrolling to them, in px. */
+const SCROLL_OFFSET = 80;
+
+/** Fallbacks when the shortcode's or the settings' values are missing. */
+const DEFAULT_GRID_COLUMNS = 3;
+const DEFAULT_PER_PAGE = 12;
+const DEFAULT_CENTER = { lat: 39.8283, lng: -98.5795 };
+const DEFAULT_ZOOM = 11;
+const DEFAULT_CLUSTER_MAX_ZOOM = 14;
 
 /**
  * Keeps a `--locfinder-scrollbar-width` custom property on the root element
@@ -39,7 +56,10 @@ function updateScrollbarWidthVar() {
 }
 
 updateScrollbarWidthVar();
-window.addEventListener("resize", debounce(updateScrollbarWidthVar, 150));
+window.addEventListener(
+	"resize",
+	debounce(updateScrollbarWidthVar, RESIZE_DELAY)
+);
 
 /**
  * Initializes all Locfinder instances on the page.
@@ -138,13 +158,15 @@ function normalizeConfig(raw = {}) {
 		resultsPosition: String(
 			raw.resultsPosition ?? raw.results_position ?? "left"
 		),
-		gridCols: Number(raw.gridCols ?? raw.grid_cols ?? 3),
+		gridCols: Number(raw.gridCols ?? raw.grid_cols ?? DEFAULT_GRID_COLUMNS),
 		resultsColumns: Number(raw.resultsColumns ?? raw.results_columns ?? 2),
 		titleHtmlTag: String(raw.titleHtmlTag ?? raw.title_html_tag ?? "h2"),
 		order: String(raw.order ?? "ASC"),
 		orderby: String(raw.orderby ?? "post_title"),
 		pinColor: String(raw.pinColor ?? "#00606b"),
-		postsPerPage: Number(raw.postsPerPage ?? raw.posts_per_page ?? 12),
+		postsPerPage: Number(
+			raw.postsPerPage ?? raw.posts_per_page ?? DEFAULT_PER_PAGE
+		),
 		showExcerpt: Boolean(raw.showExcerpt ?? raw.show_excerpt ?? false),
 		showImage: Boolean(raw.showImage ?? raw.show_image ?? false),
 		showAddress: Boolean(raw.showAddress ?? raw.show_address ?? true),
@@ -694,7 +716,11 @@ function initLocfinderInstance(root) {
 		// Side layouts use their dedicated results-column setting.
 		const gridCols =
 			instanceConfig.resultsPosition === "bottom"
-				? Number(posts[0]?.gridCols ?? instanceConfig.gridCols ?? 3)
+				? Number(
+						posts[0]?.gridCols ??
+							instanceConfig.gridCols ??
+							DEFAULT_GRID_COLUMNS
+					)
 				: instanceConfig.resultsColumns;
 
 		results.style.setProperty("--grid-cols", String(gridCols));
@@ -842,7 +868,10 @@ function initLocfinderInstance(root) {
 	 * @returns {void}
 	 */
 	function scrollToResults(behavior = "smooth") {
-		const top = results.getBoundingClientRect().top + window.scrollY - 80;
+		const top =
+			results.getBoundingClientRect().top +
+			window.scrollY -
+			SCROLL_OFFSET;
 
 		window.scrollTo({
 			top,
@@ -870,24 +899,10 @@ function initLocfinderInstance(root) {
 
 		if (Array.isArray(locations)) {
 			locations.forEach((location) => {
-				const pinLat =
-					typeof location.lat === "number"
-						? location.lat
-						: parseFloat(location.lat);
-				const pinLng =
-					typeof location.lng === "number"
-						? location.lng
-						: parseFloat(location.lng);
+				const pin = toLatLng(location.lat, location.lng);
 
-				if (
-					Number.isFinite(pinLat) &&
-					Number.isFinite(pinLng) &&
-					pinLat >= -90 &&
-					pinLat <= 90 &&
-					pinLng >= -180 &&
-					pinLng <= 180
-				) {
-					bounds.extend({ lat: pinLat, lng: pinLng });
+				if (pin) {
+					bounds.extend(pin);
 					pinCount++;
 				}
 			});
@@ -1186,15 +1201,17 @@ function initLocfinderInstance(root) {
 						: config.termPinStyles || {},
 				unit,
 				defaultCenter: {
-					lat: Number(config.defaultLat ?? 39.8283),
-					lng: Number(config.defaultLng ?? -98.5795),
+					lat: Number(config.defaultLat ?? DEFAULT_CENTER.lat),
+					lng: Number(config.defaultLng ?? DEFAULT_CENTER.lng),
 				},
-				defaultZoom: Number(config.defaultZoom ?? 11),
+				defaultZoom: Number(config.defaultZoom ?? DEFAULT_ZOOM),
 				mapHeight: config.mapHeight || "",
 				minMapHeight: config.minMapHeight || "300px",
 				autoFit: parseBool(config.autoFit ?? true),
 				clustering: parseBool(config.clustering ?? true),
-				clusterMaxZoom: Number(config.clusterMaxZoom ?? 14),
+				clusterMaxZoom: Number(
+					config.clusterMaxZoom ?? DEFAULT_CLUSTER_MAX_ZOOM
+				),
 				zoomControl: parseBool(config.zoomControl ?? false),
 				fullscreenControl: parseBool(config.fullscreenControl ?? false),
 				streetViewControl: parseBool(config.streetViewControl ?? false),
@@ -1343,7 +1360,7 @@ function initLocfinderInstance(root) {
 				if (addressInput.value.trim() === "") {
 					clearAddressWarning();
 				}
-			}, 300)
+			}, TYPING_DELAY)
 		);
 
 		addressInput.addEventListener("focus", clearAddressWarning);

@@ -10,8 +10,13 @@ vite.config.js
 .DS_Store
 .distignore
 .editorconfig
+.nvmrc
 eslint.config.js
 scripts
 packaged
 src
 .wp-env.json
+vendor
+composer.json
+composer.lock
+phpcs.xml.dist

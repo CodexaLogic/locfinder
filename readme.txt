@@ -6,7 +6,7 @@ Tags: store locator, location finder, resource directory, business directory, go
 Requires at least: 6.5
 Requires PHP:      8.0
 Tested up to:      7.2
-Stable tag:        1.6.0
+Stable tag:        1.7.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,12 @@ Yes. Use the `locfinder` text domain and place translation files in the `/langua
 8. The Location Finder block in the WordPress editor, with every display option easily configurable.
 
 == Changelog ==
+
+= 1.7.0 =
+* New: Developer filter `locfinder/max_search_ids` sets how many matching listings a search looks at, newest first. The default is 5,000.
+* Changed: Search results are saved for one hour by default, and one day at most (was one week and one year). A longer saved value now counts as one day.
+* Fixed: Password-protected listings no longer appear in search results, on the map, or in a map pin's popup.
+* Improved: The setup notice for administrators is centered above the search form.
 
 = 1.6.0 =
 * New: Choose whether each result's title links to its details page, with the block's "Link Title" setting or the shortcode's `link_title` argument. Titles stay linked unless you turn it off.

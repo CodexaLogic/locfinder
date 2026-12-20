@@ -32,11 +32,10 @@ class Shortcode {
 	 * rendered (post content, templates, widgets, patterns, page builders),
 	 * then buffers the map view template and returns it as a string.
 	 *
-	 * @param  array|string $atts     Shortcode attributes or empty string when none provided.
-	 * @param  string|null  $content  Inner content (unused).
-	 * @return string                 Rendered HTML output.
+	 * @param  array|string $atts Shortcode attributes, or '' when none are given. Read by views/map.php.
+	 * @return string             Rendered HTML output.
 	 */
-	public function render(array|string $atts, ?string $content = null): string {
+	public function render(array|string $atts): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- views/map.php reads $atts.
 		Frontend::enqueueLocatorAssets();
 
 		ob_start();

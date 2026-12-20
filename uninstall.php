@@ -132,24 +132,25 @@ function locfinder_uninstall_site(): void {
 if (is_multisite()) {
 	// Sites are processed in batches so a large network doesn't load every
 	// site object into memory at once.
-	$batchSize = 100;
-	$offset    = 0;
+	$locfinder_batch_size = 100;
+	$locfinder_offset     = 0;
 
 	do {
-		$siteIds = get_sites([
+		$locfinder_site_ids = get_sites([
 			'fields' => 'ids',
-			'number' => $batchSize,
-			'offset' => $offset,
+			'number' => $locfinder_batch_size,
+			'offset' => $locfinder_offset,
 		]);
 
-		foreach ($siteIds as $siteId) {
-			switch_to_blog((int) $siteId);
+		foreach ($locfinder_site_ids as $locfinder_site_id) {
+			switch_to_blog((int) $locfinder_site_id);
 			locfinder_uninstall_site();
 			restore_current_blog();
 		}
 
-		$offset += $batchSize;
-	} while (count($siteIds) === $batchSize);
+		$locfinder_offset += $locfinder_batch_size;
+		$locfinder_found   = count($locfinder_site_ids);
+	} while ($locfinder_found === $locfinder_batch_size);
 } else {
 	locfinder_uninstall_site();
 }

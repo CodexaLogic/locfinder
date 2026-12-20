@@ -46,6 +46,14 @@ class AjaxController {
 	private const MAX_RADIUS = 5000;
 
 	/**
+	 * Default most location IDs one search loads before the radius and
+	 * paging are applied. Filterable through `locfinder/max_search_ids`.
+	 *
+	 * @var int
+	 */
+	private const MAX_SEARCH_IDS = 5000;
+
+	/**
 	 * Location repository instance.
 	 *
 	 * @var LocationRepository
@@ -104,14 +112,14 @@ class AjaxController {
 		$perPage           = max(1, min(self::MAX_PER_PAGE, absint($_POST['posts_per_page'] ?? Options::getResultsPerPage())));
 		$pinColor          = sanitize_hex_color(wp_unslash($_POST['pin_color'] ?? '')) ?: Options::getPinColor();
 		$unit              = Options::getDistanceUnit();
-		$showAddress       = isset($_POST['show_address']) ? filter_var(wp_unslash($_POST['show_address']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showDirections    = isset($_POST['show_directions']) ? filter_var(wp_unslash($_POST['show_directions']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showPhone         = isset($_POST['show_phone']) ? filter_var(wp_unslash($_POST['show_phone']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showEmail         = isset($_POST['show_email']) ? filter_var(wp_unslash($_POST['show_email']), FILTER_VALIDATE_BOOLEAN) : false;
-		$showWebsite       = isset($_POST['show_website']) ? filter_var(wp_unslash($_POST['show_website']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showHours         = isset($_POST['show_hours']) ? filter_var(wp_unslash($_POST['show_hours']), FILTER_VALIDATE_BOOLEAN)   : false;
-		$showOpenBadge     = isset($_POST['show_open_badge']) ? filter_var(wp_unslash($_POST['show_open_badge']), FILTER_VALIDATE_BOOLEAN) : Options::getShowOpenNowBadge();
-		$showCategories    = isset($_POST['show_categories']) ? filter_var(wp_unslash($_POST['show_categories']), FILTER_VALIDATE_BOOLEAN) : true;
+		$showAddress       = self::flag('show_address', true);
+		$showDirections    = self::flag('show_directions', true);
+		$showPhone         = self::flag('show_phone', true);
+		$showEmail         = self::flag('show_email', false);
+		$showWebsite       = self::flag('show_website', true);
+		$showHours         = self::flag('show_hours', false);
+		$showOpenBadge     = self::flag('show_open_badge', Options::getShowOpenNowBadge());
+		$showCategories    = self::flag('show_categories', true);
 		$viewDetailsLabel  = mb_substr(sanitize_text_field(wp_unslash($_POST['view_details_label'] ?? '')), 0, 80, 'UTF-8');
 		$keyword           = self::normalizeSearchTerm(sanitize_text_field(wp_unslash($_POST['filter_post_title'] ?? '')));
 		$filterCategory    = absint($_POST['filter_category'] ?? 0);
@@ -153,7 +161,7 @@ class AjaxController {
 		$cacheLat     = $lat !== null ? round($lat, 4) : null;
 		$cacheLng     = $lng !== null ? round($lng, 4) : null;
 
-		$dataCacheKey = 'locfinder_geo_data_' . $this->repo->getGeocodeCacheGeneration() . '_' . md5(serialize([
+		$dataCacheKey = 'locfinder_geo_data_' . $this->repo->getGeocodeCacheGeneration() . '_' . md5((string) wp_json_encode([
 			$postType, $postStatus, $requestedTaxonomy, $order, $orderby,
 			$paged, $perPage, $cacheKeyword, $filterCategory, $radius, $cacheLat, $cacheLng, $unit,
 		]));
@@ -174,7 +182,7 @@ class AjaxController {
 				$queryArgs = [
 					'post_type'      => $postType,
 					'post_status'    => $postStatus,
-					'posts_per_page' => -1,
+					'posts_per_page' => self::maxSearchIds(),
 					'fields'         => 'ids',
 					'no_found_rows'  => true,
 				];
@@ -184,11 +192,13 @@ class AjaxController {
 				}
 
 				if ($filterCategory) {
-					$queryArgs['tax_query'] = [[
-						'taxonomy' => 'locfinder_category',
-						'field'    => 'term_id',
-						'terms'    => $filterCategory,
-					]];
+					$queryArgs['tax_query'] = [
+						[
+							'taxonomy' => 'locfinder_category',
+							'field'    => 'term_id',
+							'terms'    => $filterCategory,
+						],
+					];
 				}
 
 				$queryArgs    = self::lockQueryArgs(apply_filters('locfinder/query_args', $queryArgs, $filterContext), $postType, $postStatus);
@@ -234,11 +244,13 @@ class AjaxController {
 				}
 
 				if ($filterCategory) {
-					$queryArgs['tax_query'] = [[
-						'taxonomy' => $taxonomy,
-						'field'    => 'term_id',
-						'terms'    => $filterCategory,
-					]];
+					$queryArgs['tax_query'] = [
+						[
+							'taxonomy' => $taxonomy,
+							'field'    => 'term_id',
+							'terms'    => $filterCategory,
+						],
+					];
 				}
 
 				$queryArgs  = self::lockQueryArgs(apply_filters('locfinder/query_args', $queryArgs, $filterContext), $postType, $postStatus);
@@ -258,12 +270,12 @@ class AjaxController {
 				}
 			}
 
-			set_transient($dataCacheKey, [
+			self::saveSearch($dataCacheKey, [
 				'postIds'    => $postIds,
 				'geoData'    => $geoData,
 				'total'      => $total,
 				'totalPages' => $totalPages,
-			], Options::getGeocodeCacheTtl());
+			]);
 		}
 
 		$mapData    = $this->getMapLocationIds($requestedTaxonomy, $keyword, $filterCategory, $hasAddress, $queryRadius, $lat, $lng, $unit);
@@ -508,11 +520,11 @@ class AjaxController {
 	public function getLocationDetails(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Public read-only endpoint, same rationale as getLocationResults(). See that method's docblock.
 		$postId           = absint($_POST['post_id'] ?? 0);
-		$showAddress      = isset($_POST['show_address']) ? filter_var(wp_unslash($_POST['show_address']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showDirections   = isset($_POST['show_directions']) ? filter_var(wp_unslash($_POST['show_directions']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showPhone        = isset($_POST['show_phone']) ? filter_var(wp_unslash($_POST['show_phone']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showWebsite      = isset($_POST['show_website']) ? filter_var(wp_unslash($_POST['show_website']), FILTER_VALIDATE_BOOLEAN) : true;
-		$showOpenBadge    = isset($_POST['show_open_badge']) ? filter_var(wp_unslash($_POST['show_open_badge']), FILTER_VALIDATE_BOOLEAN) : Options::getShowOpenNowBadge();
+		$showAddress      = self::flag('show_address', true);
+		$showDirections   = self::flag('show_directions', true);
+		$showPhone        = self::flag('show_phone', true);
+		$showWebsite      = self::flag('show_website', true);
+		$showOpenBadge    = self::flag('show_open_badge', Options::getShowOpenNowBadge());
 		$viewDetailsLabel = mb_substr(sanitize_text_field(wp_unslash($_POST['view_details_label'] ?? '')), 0, 80, 'UTF-8');
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if (!self::checkRateLimit()) {
@@ -525,6 +537,7 @@ class AjaxController {
 			!$post instanceof \WP_Post
 			|| $post->post_type !== 'locfinder_location'
 			|| $post->post_status !== 'publish'
+			|| $post->post_password !== ''
 		) {
 			/* translators: %s: singular name chosen in settings, e.g. "Location" or "Program" */
 			wp_send_json_error(['message' => sprintf(__('%s not found.', 'locfinder'), Options::getItemLabels()['singular'])]);
@@ -590,7 +603,7 @@ class AjaxController {
 		$cacheLat     = $lat !== null ? round($lat, 4) : null;
 		$cacheLng     = $lng !== null ? round($lng, 4) : null;
 
-		$mapCacheKey = 'locfinder_map_data_' . $this->repo->getGeocodeCacheGeneration() . '_' . md5(serialize([
+		$mapCacheKey = 'locfinder_map_data_' . $this->repo->getGeocodeCacheGeneration() . '_' . md5((string) wp_json_encode([
 			$postType, $postStatus, $requestedTaxonomy, $cacheKeyword, $filterCategory, $hasAddress, $radius, $cacheLat, $cacheLng, $unit,
 		]));
 
@@ -603,7 +616,7 @@ class AjaxController {
 		$queryArgs = [
 			'post_type'      => $postType,
 			'post_status'    => $postStatus,
-			'posts_per_page' => -1,
+			'posts_per_page' => self::maxSearchIds(),
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
 		];
@@ -613,11 +626,13 @@ class AjaxController {
 		}
 
 		if ($filterCategory) {
-			$queryArgs['tax_query'] = [[
-				'taxonomy' => 'locfinder_category',
-				'field'    => 'term_id',
-				'terms'    => $filterCategory,
-			]];
+			$queryArgs['tax_query'] = [
+				[
+					'taxonomy' => 'locfinder_category',
+					'field'    => 'term_id',
+					'terms'    => $filterCategory,
+				],
+			];
 		}
 
 		$queryArgs = self::lockQueryArgs(
@@ -670,7 +685,7 @@ class AjaxController {
 			$result = ['postIds' => $postIds, 'geoData' => $geoData];
 		}
 
-		set_transient($mapCacheKey, $result, Options::getGeocodeCacheTtl());
+		self::saveSearch($mapCacheKey, $result);
 
 		return $result;
 	}
@@ -699,13 +714,59 @@ class AjaxController {
 	}
 
 	/**
+	 * The most location IDs one search loads, at least 1.
+	 *
+	 * @return int
+	 */
+	private static function maxSearchIds(): int {
+		/**
+		 * Filters the most location IDs one search loads before the radius
+		 * and paging are applied. Raise it for a site with more locations.
+		 *
+		 * @param int $max Default 5000.
+		 */
+		return max(1, (int) apply_filters('locfinder/max_search_ids', self::MAX_SEARCH_IDS));
+	}
+
+	/**
+	 * Saves a search's results for the time set in Settings (one hour by
+	 * default, one day at most), never with no expiry. Transients use the
+	 * site's object cache when it has one, so only other sites write to
+	 * wp_options.
+	 *
+	 * @param  string $key  The transient name.
+	 * @param  array  $data The results.
+	 * @return void
+	 */
+	private static function saveSearch(string $key, array $data): void {
+		$seconds = Options::getGeocodeCacheTtl();
+
+		if ($seconds > 0) {
+			set_transient($key, $data, $seconds);
+		}
+	}
+
+	/**
+	 * A yes/no display option sent with a public request, e.g. show_phone.
+	 *
+	 * @param  string $key      The request field.
+	 * @param  bool   $fallback Used when the field isn't sent.
+	 * @return bool
+	 */
+	private static function flag(string $key, bool $fallback): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public read-only endpoints; see getLocationResults().
+		return isset($_POST[$key]) ? filter_var(wp_unslash($_POST[$key]), FILTER_VALIDATE_BOOLEAN) : $fallback;
+	}
+
+	/**
 	 * Re-asserts the query constraints that must never be overridable.
 	 *
 	 * locfinder/query_args is a public filter on an unauthenticated endpoint.
-	 * A callback that set post_type, post_status, or fields would bypass the
-	 * CPT lock, the publish-only restriction, and the ID-only fetch that the
-	 * rest of this class depends on, so those three are reapplied after the
-	 * filter runs rather than trusted from its return value.
+	 * A callback that set post_type, post_status, has_password or fields
+	 * would bypass the CPT lock, the publish-only restriction, the hiding of
+	 * password-protected locations, and the ID-only fetch that the rest of
+	 * this class depends on, so those four are reapplied after the filter
+	 * runs rather than trusted from its return value.
 	 *
 	 * @param  array  $queryArgs  Filtered WP_Query args.
 	 * @param  string $postType   The only permitted post type.
@@ -713,9 +774,10 @@ class AjaxController {
 	 * @return array  Args with the non-negotiable keys restored.
 	 */
 	private static function lockQueryArgs(array $queryArgs, string $postType, string $postStatus): array {
-		$queryArgs['post_type']   = $postType;
-		$queryArgs['post_status'] = $postStatus;
-		$queryArgs['fields']      = 'ids';
+		$queryArgs['post_type']    = $postType;
+		$queryArgs['post_status']  = $postStatus;
+		$queryArgs['has_password'] = false;
+		$queryArgs['fields']       = 'ids';
 
 		return $queryArgs;
 	}

@@ -37,7 +37,6 @@ class BlockRegistrar {
 			'render_callback' => [$this, 'renderLocationDetailsBlock'],
 		]);
 
-
 		$this->localizeEditorConfig();
 	}
 
@@ -80,13 +79,12 @@ class BlockRegistrar {
 	 * Renders the Location Map block on the front end.
 	 *
 	 * Converts block attributes to shortcode attributes and delegates rendering
-     * to the existing shortcode handler so block and shortcode output stay in sync.
+	 * to the existing shortcode handler so block and shortcode output stay in sync.
 	 *
-	 * @param  array  $attributes  Block attributes from the editor.
-	 * @param  string $content     Inner block content (unused).
-	 * @return string              Rendered HTML.
+	 * @param  array $attributes Block attributes from the editor.
+	 * @return string            Rendered HTML.
 	 */
-	public function renderLocationMapBlock(array $attributes, string $content = ''): string {
+	public function renderLocationMapBlock(array $attributes): string {
 		$sortMap = [
 			'title_asc' => ['orderby' => 'post_title', 'order' => 'ASC'],
 			'date_desc' => ['orderby' => 'date', 'order' => 'DESC'],
@@ -152,7 +150,7 @@ class BlockRegistrar {
 	 * Delegates to Frontend::renderSingleLocationBody(), the same method used by
 	 * the classic single-location template, keeping block-theme and classic-theme
 	 * output in sync. The singular check prevents rendering in generic preview
-  	 * contexts that are not tied to a Location post.
+	 * contexts that are not tied to a Location post.
 	 *
 	 * @return string  Rendered HTML, or '' outside a singular Location context.
 	 */

@@ -121,11 +121,7 @@ class LocationMeta {
 				value="<?php echo esc_attr($address); ?>"
 				class="widefat locfinder-meta__address"
 				aria-describedby="locfinder_address_desc"
-				placeholder="<?php
-					echo $mapEnabled
-						? esc_attr__('Start typing and choose a suggestion, or enter the full address.', 'locfinder')
-						: esc_attr__('Enter the full street address.', 'locfinder');
-				?>"
+				placeholder="<?php echo $mapEnabled ? esc_attr__('Start typing and choose a suggestion, or enter the full address.', 'locfinder') : esc_attr__('Enter the full street address.', 'locfinder'); ?>"
 			/>
 			<p id="locfinder_address_desc" class="description">
 				<?php
@@ -203,13 +199,14 @@ class LocationMeta {
 					</tr>
 				</thead>
 				<tbody>
-					<?php foreach (Helper::getWeekdayLabels() as $dayNum => $dayLabel) :
+					<?php
+					foreach (Helper::getWeekdayLabels() as $dayNum => $dayLabel) :
 						$row      = $hoursByDay[$dayNum] ?? null;
 						$isClosed = !empty($row['is_closed']);
 						$is24     = !empty($row['is_24_hours']);
 						$openVal  = !empty($row['open_time'])  ? substr((string) $row['open_time'], 0, 5)  : '';
 						$closeVal = !empty($row['close_time']) ? substr((string) $row['close_time'], 0, 5) : '';
-					?>
+						?>
 						<tr>
 							<td><?php echo esc_html($dayLabel); ?></td>
 							<td>
@@ -266,11 +263,10 @@ class LocationMeta {
 	 *
 	 * Handles nonce verification, capability checks, and sanitization.
 	 *
-	 * @param  int     $postId  The post ID.
-	 * @param  WP_Post $post    The post object.
+	 * @param  int $postId The post ID.
 	 * @return void
 	 */
-	public function saveLocationMeta(int $postId, WP_Post $post): void {
+	public function saveLocationMeta(int $postId): void {
 		if (get_post_type($postId) !== 'locfinder_location') {
 			return;
 		}
@@ -428,13 +424,13 @@ class LocationMeta {
 	 * Status changes can bypass saveLocationMeta(), including trash, restore,
 	 * and Quick Edit, so the search cache is invalidated separately here.
 	 *
-	 * @param  string   $new   New post status.
-	 * @param  string   $old   Previous post status.
-	 * @param  \WP_Post $post  Post being transitioned.
+	 * @param  string   $newStatus New post status.
+	 * @param  string   $oldStatus Previous post status.
+	 * @param  \WP_Post $post      Post being transitioned.
 	 * @return void
 	 */
-	public function flushCacheOnStatusChange(string $new, string $old, \WP_Post $post): void {
-		if ($post->post_type !== 'locfinder_location' || $new === $old) {
+	public function flushCacheOnStatusChange(string $newStatus, string $oldStatus, \WP_Post $post): void {
+		if ($post->post_type !== 'locfinder_location' || $newStatus === $oldStatus) {
 			return;
 		}
 

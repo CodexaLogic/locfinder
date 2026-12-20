@@ -7,7 +7,7 @@
 
 import "../scss/single.scss";
 import { initMap } from "@common/map-utilities.js";
-import { parseBool, querySelector } from "@common/utils.js";
+import { parseBool, querySelector, toLatLng } from "@common/utils.js";
 
 document.addEventListener("DOMContentLoaded", () => {
 	const mapElement = querySelector("[data-locfinder-single]");
@@ -83,17 +83,9 @@ async function initSingleLocationMap(mapElement) {
 		return;
 	}
 
-	const lat = parseFloat(instanceConfig.lat);
-	const lng = parseFloat(instanceConfig.lng);
+	const position = toLatLng(instanceConfig.lat, instanceConfig.lng);
 
-	if (
-		!Number.isFinite(lat) ||
-		!Number.isFinite(lng) ||
-		lat < -90 ||
-		lat > 90 ||
-		lng < -180 ||
-		lng > 180
-	) {
+	if (!position) {
 		showError(
 			loadingEl,
 			mapConfig.singleMapNoCoordsMessage ||
@@ -113,8 +105,8 @@ async function initSingleLocationMap(mapElement) {
 				instanceConfig.pinColor || mapConfig.pinColor || "#00606b",
 			pinIconUrl: mapConfig.pinIconUrl || "",
 			termPinStyles: mapConfig.termPinStyles || {},
-			defaultLat: lat,
-			defaultLng: lng,
+			defaultLat: position.lat,
+			defaultLng: position.lng,
 			defaultZoom: 15,
 			mapHeight: mapConfig.mapHeight || "",
 			minMapHeight: mapConfig.minMapHeight || "300px",
@@ -138,8 +130,8 @@ async function initSingleLocationMap(mapElement) {
 		mapApi.setPins([
 			{
 				id: instanceConfig.postId,
-				lat,
-				lng,
+				lat: position.lat,
+				lng: position.lng,
 				pinColor: instanceConfig.pinColor || mapConfig.pinColor,
 				postTitle: instanceConfig.postTitle || "",
 			},

@@ -52,8 +52,8 @@ class Locfinder {
 	private function defineAdminHooks(): void {
 		$admin = new Admin();
 		add_action('admin_enqueue_scripts', [$admin, 'enqueueFiles']);
-		add_action('admin_menu',            [$admin, 'addAdminMenu']);
-		add_action('admin_init',            [$admin, 'settingsInit']);
+		add_action('admin_menu', [$admin, 'addAdminMenu']);
+		add_action('admin_init', [$admin, 'settingsInit']);
 		add_filter('locfinder/settings_tabs', [$admin, 'filterSettingsTabs']);
 		add_filter('script_loader_tag', [$admin, 'updateScriptTag'], 10, 2);
 		add_filter('admin_body_class', [$admin, 'addBodyClass']);
@@ -68,7 +68,7 @@ class Locfinder {
 	private function defineFrontendHooks(): void {
 		$frontend = new Frontend();
 		add_action('wp_enqueue_scripts', [$frontend, 'enqueueFiles']);
-		add_filter('template_include',   [$frontend, 'loadTemplate'], 10, 1);
+		add_filter('template_include', [$frontend, 'loadTemplate'], 10, 1);
 		add_filter('script_loader_tag', [$frontend, 'updateScriptTag'], 10, 2);
 		add_action('init', [$frontend, 'registerBlockTemplate']);
 	}
@@ -92,7 +92,7 @@ class Locfinder {
 		$postMeta = new LocationMeta();
 		add_action('init', [$postMeta, 'registerPostMeta'], 10);
 		add_action('add_meta_boxes', [$postMeta, 'registerMetaBox'], 10);
-		add_action('save_post_locfinder_location', [$postMeta, 'saveLocationMeta'], 10, 2);
+		add_action('save_post_locfinder_location', [$postMeta, 'saveLocationMeta']);
 		add_action('before_delete_post', [$postMeta, 'deleteLocationData'], 10, 1);
 		add_action('transition_post_status', [$postMeta, 'flushCacheOnStatusChange'], 10, 3);
 		add_action('set_object_terms', [$postMeta, 'flushCacheOnTermChange'], 10, 6);

@@ -2,6 +2,37 @@
  * Shared utility functions for public and admin scripts.
  */
 
+/** Largest latitude, north or south, in degrees. */
+const MAX_LATITUDE = 90;
+
+/** Largest longitude, east or west, in degrees. */
+const MAX_LONGITUDE = 180;
+
+/** Distances are shown to one decimal place. */
+const DISTANCE_PRECISION = 10;
+
+/** Base for the random part of generateId(). */
+const ID_RADIX = 16;
+
+/**
+ * A coordinate pair as numbers, from numbers or numeric strings.
+ *
+ * @param   {number|string} lat - Latitude.
+ * @param   {number|string} lng - Longitude.
+ * @returns {{lat: number, lng: number}|null} The pair, or null when either is missing or out of range.
+ */
+export function toLatLng(lat, lng) {
+	const latNum = typeof lat === "number" ? lat : parseFloat(lat);
+	const lngNum = typeof lng === "number" ? lng : parseFloat(lng);
+
+	return Number.isFinite(latNum) &&
+		Number.isFinite(lngNum) &&
+		Math.abs(latNum) <= MAX_LATITUDE &&
+		Math.abs(lngNum) <= MAX_LONGITUDE
+		? { lat: latNum, lng: lngNum }
+		: null;
+}
+
 /**
  * Delays a function until calls have stopped for the specified interval.
  *
@@ -30,7 +61,8 @@ export function formatDistance(distance, unit = "mi") {
 		return "";
 	}
 
-	const rounded = Math.round(distance * 10) / 10;
+	const rounded =
+		Math.round(distance * DISTANCE_PRECISION) / DISTANCE_PRECISION;
 	const label = unit === "km" ? "km" : "mi";
 
 	return `${rounded} ${label}`;
@@ -115,7 +147,7 @@ export function parseBool(value) {
  * @returns {string}        Generated ID.
  */
 export function generateId(prefix = "locfinder") {
-	return `${prefix}-${Math.random().toString(16).slice(2)}`;
+	return `${prefix}-${Math.random().toString(ID_RADIX).slice(2)}`;
 }
 
 /**

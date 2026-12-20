@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Location Finder – Store Locator & Resource Directory 1.6.0\n"
+"Project-Id-Version: Location Finder – Store Locator & Resource Directory 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/locfinder\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T22:00:38+00:00\n"
+"POT-Creation-Date: 2026-12-20T22:20:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: locfinder\n"
@@ -81,13 +81,11 @@ msgstr ""
 
 #: includes/Admin/Admin.php:457
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/shared/components/ProUpsell.jsx:21
 msgid "Pro"
 msgstr ""
 
 #: includes/Admin/Admin.php:458
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/shared/components/ProUpsell.jsx:22
 msgid "Learn more"
 msgstr ""
 
@@ -95,9 +93,8 @@ msgstr ""
 #: includes/Admin/Settings/Pages/General.php:262
 #: includes/Admin/Settings/Pages/General.php:270
 #: includes/Admin/Settings/Pages/General.php:316
-#: includes/Frontend/Frontend.php:564
+#: includes/Frontend/Frontend.php:565
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/shared/components/ProUpsell.jsx:49
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -198,7 +195,7 @@ msgid "Delay Google Maps until user clicks button"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Accessibility.php:288
-#: includes/Utilities/Options.php:1040
+#: includes/Utilities/Options.php:1046
 msgid "Load Map"
 msgstr ""
 
@@ -218,11 +215,11 @@ msgstr ""
 msgid "Coordinate Precision"
 msgstr ""
 
-#: includes/Admin/Settings/Pages/Data.php:76
-msgid "Controls how long geocoding results are cached. Minimum 60. Default is one week (604800)."
+#: includes/Admin/Settings/Pages/Data.php:77
+msgid "How long search results are saved. 60 to 86400 (one day). Default is 3600 (one hour)."
 msgstr ""
 
-#: includes/Admin/Settings/Pages/Data.php:97
+#: includes/Admin/Settings/Pages/Data.php:98
 msgid "Decimal places stored for lat/lng coordinates. 4–7. Default is 6 (~11cm accuracy)."
 msgstr ""
 
@@ -388,29 +385,29 @@ msgstr ""
 msgid "— Select a page —"
 msgstr ""
 
-#: includes/Admin/Settings/Pages/General.php:464
+#: includes/Admin/Settings/Pages/General.php:466
 msgid "View page"
 msgstr ""
 
 #. translators: %s: plural name chosen in settings, mid-sentence, e.g. "locations" or "programs"
-#: includes/Admin/Settings/Pages/General.php:472
+#: includes/Admin/Settings/Pages/General.php:474
 #, php-format
 msgid "A page listing your %s was created automatically when the plugin was activated. You can select a different page here."
 msgstr ""
 
-#: includes/Admin/Settings/Pages/General.php:498
+#: includes/Admin/Settings/Pages/General.php:500
 msgid "Only where the locator appears (recommended)"
 msgstr ""
 
-#: includes/Admin/Settings/Pages/General.php:500
+#: includes/Admin/Settings/Pages/General.php:502
 msgid "Every page"
 msgstr ""
 
-#: includes/Admin/Settings/Pages/General.php:501
+#: includes/Admin/Settings/Pages/General.php:503
 msgid "Location Finder loads its files automatically wherever the shortcode or block is used, including templates, widgets, and page builders. Choose \"Every page\" only if the locator briefly appears unstyled while a page loads."
 msgstr ""
 
-#: includes/Admin/Settings/Pages/General.php:578
+#: includes/Admin/Settings/Pages/General.php:580
 msgid "To use your own name, enter both the singular and the plural. Your previous choice was kept."
 msgstr ""
 
@@ -512,7 +509,6 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/MapDisplay.php:350
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:659
 msgid "Pin Color"
 msgstr ""
 
@@ -583,20 +579,16 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:100
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:127
-#: src/blocks/locfinder-map/edit.jsx:439
 msgid "Layout"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:109
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:574
 msgid "Results Per Page"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:118
 #: build/blocks/locfinder-map/index.js:4
-#: src/blocks/locfinder-map/edit.jsx:462
 msgid "Position"
 msgstr ""
 
@@ -614,7 +606,6 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:164
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:635
 msgid "View Details Label"
 msgstr ""
 
@@ -628,45 +619,36 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:261
 #: build/blocks/locfinder-map/index.js:4
-#: src/blocks/locfinder-map/edit.jsx:448
-#: src/blocks/locfinder-map/edit.jsx:452
 msgid "Grid"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:263
 #: build/blocks/locfinder-map/index.js:4
-#: src/blocks/locfinder-map/edit.jsx:447
-#: src/blocks/locfinder-map/edit.jsx:453
 msgid "List"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:287
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:482
 msgid "Bottom (below the map)"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:289
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:489
 msgid "Left of the map"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:291
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:493
 msgid "Right of the map"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:315
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:541
 msgid "1 column"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:317
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:545
 msgid "2 columns"
 msgstr ""
 
@@ -676,7 +658,6 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:337
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:614
 msgid "Show live open status"
 msgstr ""
 
@@ -693,12 +674,12 @@ msgid "Open in new tab"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:379
-#: includes/Utilities/Options.php:524
+#: includes/Utilities/Options.php:529
 msgid "View Details"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Results.php:394
-#: includes/Utilities/Options.php:958
+#: includes/Utilities/Options.php:964
 msgid "No locations found."
 msgstr ""
 
@@ -744,7 +725,6 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:81
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:267
 msgid "Default Radius"
 msgstr ""
 
@@ -770,7 +750,6 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:133
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:416
 msgid "Sort Results By"
 msgstr ""
 
@@ -786,7 +765,7 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:158
 #: includes/Admin/Settings/Pages/SearchFilters.php:250
-#: includes/Utilities/Options.php:711
+#: includes/Utilities/Options.php:716
 msgid "Any Distance"
 msgstr ""
 
@@ -800,19 +779,16 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:209
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:212
 msgid "Keyword Placeholder"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:210
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:249
 msgid "Address Placeholder"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:211
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:385
 msgid "Search Button Label"
 msgstr ""
 
@@ -829,7 +805,7 @@ msgid "Shown as the first option in the radius dropdown when no distance is sele
 msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:272
-#: includes/Utilities/Options.php:721
+#: includes/Utilities/Options.php:726
 msgid "All Categories"
 msgstr ""
 
@@ -839,7 +815,6 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:293
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:374
 msgid "Filter by any taxonomy"
 msgstr ""
 
@@ -849,7 +824,6 @@ msgstr ""
 
 #: includes/Admin/Settings/Pages/SearchFilters.php:310
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:424
 msgid "Title (A-Z)"
 msgstr ""
 
@@ -940,12 +914,12 @@ msgstr ""
 msgid "Location Finder settings"
 msgstr ""
 
-#: includes/Admin/views/options-display.php:37
-#: includes/Admin/views/options-display.php:58
+#: includes/Admin/views/options-display.php:38
+#: includes/Admin/views/options-display.php:59
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/views/options-display.php:49
+#: includes/Admin/views/options-display.php:50
 msgid "Settings saved."
 msgstr ""
 
@@ -1170,7 +1144,6 @@ msgstr ""
 
 #: includes/Admin/views/shortcode-documentation.php:226
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:624
 msgid "Link each result's title to its details page."
 msgstr ""
 
@@ -1206,26 +1179,26 @@ msgstr ""
 msgid "Tip: When placing shortcodes inside block editors or attributes, wrap with double quotes and escape inner quotes as needed."
 msgstr ""
 
-#: includes/Api/AjaxController.php:162
-#: includes/Api/AjaxController.php:519
+#: includes/Api/AjaxController.php:170
+#: includes/Api/AjaxController.php:531
 msgid "Too many requests, please slow down."
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, e.g. "Location" or "Program"
-#: includes/Api/AjaxController.php:530
+#: includes/Api/AjaxController.php:543
 #, php-format
 msgid "%s not found."
 msgstr ""
 
-#: includes/Api/AjaxController.php:691
+#: includes/Api/AjaxController.php:706
 msgid "Permission denied."
 msgstr ""
 
-#: includes/Api/AjaxController.php:697
+#: includes/Api/AjaxController.php:712
 msgid "Geocode cache cleared."
 msgstr ""
 
-#: includes/Api/AjaxController.php:732
+#: includes/Api/AjaxController.php:794
 msgid "No details available."
 msgstr ""
 
@@ -1269,83 +1242,83 @@ msgctxt "post type label"
 msgid "Add %s"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:166
+#: includes/Frontend/Frontend.php:167
 msgid "Finish setting up Location Finder"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:171
+#: includes/Frontend/Frontend.php:172
 msgid "Visible only to administrators"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:535
-#: includes/Utilities/Options.php:1122
+#: includes/Frontend/Frontend.php:536
+#: includes/Utilities/Options.php:1128
 msgid "Send Email"
 msgstr ""
 
 #. translators: %s: location name
-#: includes/Frontend/Frontend.php:544
+#: includes/Frontend/Frontend.php:545
 #, php-format
 msgid "View site for %s (opens in a new tab)"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:549
-#: includes/Utilities/Options.php:1121
+#: includes/Frontend/Frontend.php:550
+#: includes/Utilities/Options.php:1127
 msgid "Visit Website"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:623
+#: includes/Frontend/Frontend.php:624
 msgid "Get Directions"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:750
-#: includes/Frontend/Frontend.php:761
-#: includes/PostTypes/LocationMeta.php:199
+#: includes/Frontend/Frontend.php:751
+#: includes/Frontend/Frontend.php:762
+#: includes/PostTypes/LocationMeta.php:195
 msgid "Closed"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:752
-#: includes/PostTypes/LocationMeta.php:200
+#: includes/Frontend/Frontend.php:753
+#: includes/PostTypes/LocationMeta.php:196
 msgid "Open 24 Hours"
 msgstr ""
 
 #. translators: 1: opening time, 2: closing time
-#: includes/Frontend/Frontend.php:756
+#: includes/Frontend/Frontend.php:757
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, e.g. "Location" or "Program"
-#: includes/Frontend/Frontend.php:895
+#: includes/Frontend/Frontend.php:898
 #, php-format
 msgid "%s details"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:907
+#: includes/Frontend/Frontend.php:910
 msgid "Map"
 msgstr ""
 
 #. translators: %s: location name
-#: includes/Frontend/Frontend.php:918
+#: includes/Frontend/Frontend.php:921
 #, php-format
 msgid "Map for %s"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:922
+#: includes/Frontend/Frontend.php:925
 msgid "Loading map…"
 msgstr ""
 
-#: includes/Frontend/Frontend.php:926
+#: includes/Frontend/Frontend.php:929
 msgid "JavaScript is required to display the map."
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, e.g. "Location" or "Program"
-#: includes/Frontend/Frontend.php:969
+#: includes/Frontend/Frontend.php:973
 #, php-format
 msgid "Single %s"
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, mid-sentence, e.g. "location" or "program"
-#: includes/Frontend/Frontend.php:971
+#: includes/Frontend/Frontend.php:975
 #, php-format
 msgid "Displays a single %s."
 msgstr ""
@@ -1360,16 +1333,16 @@ msgstr ""
 msgid "Use my location"
 msgstr ""
 
-#: includes/Frontend/views/map.php:348
+#: includes/Frontend/views/map.php:352
 msgid "Search results"
 msgstr ""
 
-#: includes/Frontend/views/map.php:354
+#: includes/Frontend/views/map.php:358
 msgid "Search results pagination"
 msgstr ""
 
 #. translators: %s: unique instance ID for this map
-#: includes/Frontend/views/map.php:360
+#: includes/Frontend/views/map.php:364
 #, php-format
 msgid "Location map %s"
 msgstr ""
@@ -1378,87 +1351,80 @@ msgstr ""
 #: includes/PostTypes/LocationMeta.php:75
 #: build/blocks/location-details/index.js:3
 #: build/blocks/location-details/index.js:4
-#: src/blocks/location-details/edit.jsx:29
-#: src/blocks/location-details/index.js:31
 #, php-format,js-format
 msgid "%s Details"
 msgstr ""
 
 #: includes/PostTypes/LocationMeta.php:115
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:22
-#: src/blocks/locfinder-map/edit.jsx:64
 msgid "Address"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:126
+#: includes/PostTypes/LocationMeta.php:124
 msgid "Start typing and choose a suggestion, or enter the full address."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:127
+#: includes/PostTypes/LocationMeta.php:124
 msgid "Enter the full street address."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:133
+#: includes/PostTypes/LocationMeta.php:129
 msgid "Choose a suggestion to set the address and coordinates. A full address typed without choosing a suggestion is located automatically when you leave the field."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:134
+#: includes/PostTypes/LocationMeta.php:130
 msgid "Enter the address manually. Turn on Google Maps under Location Finder → General to enable autocomplete and coordinates."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:141
+#: includes/PostTypes/LocationMeta.php:137
 msgid "Suite / Unit / Apt"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:163
+#: includes/PostTypes/LocationMeta.php:159
 msgid "Choose an autocomplete result to set coordinates. The map preview updates automatically."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:168
+#: includes/PostTypes/LocationMeta.php:164
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:24
 msgid "Phone"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:175
+#: includes/PostTypes/LocationMeta.php:171
 msgid "(555) 555-1234 or +44 20 7123 4567"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:179
+#: includes/PostTypes/LocationMeta.php:175
 msgid "For international numbers, include the country code with a leading +."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:184
+#: includes/PostTypes/LocationMeta.php:180
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:25
 msgid "Email"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:189
+#: includes/PostTypes/LocationMeta.php:185
 msgid "Website URL"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:194
+#: includes/PostTypes/LocationMeta.php:190
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:27
 msgid "Hours"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:198
+#: includes/PostTypes/LocationMeta.php:194
 msgid "Day"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:201
+#: includes/PostTypes/LocationMeta.php:197
 msgid "Opens"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:202
+#: includes/PostTypes/LocationMeta.php:198
 msgid "Closes"
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, mid-sentence, e.g. "location" or "program"
-#: includes/PostTypes/LocationMeta.php:235
+#: includes/PostTypes/LocationMeta.php:232
 #, php-format
 msgid "Check \"Closed\" for days the %s is not open. Check \"Open 24 Hours\" to skip setting specific times. Checking either disables the time fields, since whatever they contain is not saved."
 msgstr ""
@@ -1519,7 +1485,7 @@ msgstr ""
 
 #. translators: %s: plural name chosen in settings, mid-sentence, e.g. "locations" or "programs"
 #: includes/PostTypes/LocationPostType.php:74
-#: includes/Utilities/Options.php:972
+#: includes/Utilities/Options.php:978
 #, php-format
 msgctxt "post type label"
 msgid "No %s found."
@@ -1648,13 +1614,11 @@ msgstr ""
 
 #: includes/PostTypes/LocationPostType.php:150
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:28
 msgid "Categories"
 msgstr ""
 
 #: includes/PostTypes/LocationPostType.php:151
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:66
 msgid "Category"
 msgstr ""
 
@@ -1940,416 +1904,340 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: includes/Utilities/Options.php:661
+#: includes/Utilities/Options.php:666
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:63
 msgid "Keyword"
 msgstr ""
 
-#: includes/Utilities/Options.php:671
+#: includes/Utilities/Options.php:676
 msgid "Address or postal code"
 msgstr ""
 
-#: includes/Utilities/Options.php:681
+#: includes/Utilities/Options.php:686
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:121
 msgid "Search"
 msgstr ""
 
-#: includes/Utilities/Options.php:691
+#: includes/Utilities/Options.php:696
 msgid "Select Radius"
 msgstr ""
 
-#: includes/Utilities/Options.php:701
+#: includes/Utilities/Options.php:706
 msgid "Select Category"
 msgstr ""
 
-#: includes/Utilities/Options.php:1105
+#: includes/Utilities/Options.php:1111
 msgid "Address not found. Try a more specific address."
 msgstr ""
 
-#: includes/Utilities/Options.php:1106
+#: includes/Utilities/Options.php:1112
 msgid "Address suggestions"
 msgstr ""
 
 #. translators: %d: number of results. Used for both the singular (%d = 1) and plural (%d = 0 or 2+) count — the number itself distinguishes the two, so the surrounding text is identical.
-#: includes/Utilities/Options.php:1108
-#: includes/Utilities/Options.php:1110
+#: includes/Utilities/Options.php:1114
+#: includes/Utilities/Options.php:1116
 #, php-format
 msgid "Results returned (%d)"
 msgstr ""
 
-#: includes/Utilities/Options.php:1111
+#: includes/Utilities/Options.php:1117
 msgid "Prev"
 msgstr ""
 
-#: includes/Utilities/Options.php:1112
+#: includes/Utilities/Options.php:1118
 msgid "Next"
 msgstr ""
 
-#: includes/Utilities/Options.php:1113
+#: includes/Utilities/Options.php:1119
 msgid "Show on map"
 msgstr ""
 
 #. translators: %s: title of a result, e.g. "Basil & Barrel Kitchen"
-#: includes/Utilities/Options.php:1115
+#: includes/Utilities/Options.php:1121
 #, php-format
 msgid "Show %s on map"
 msgstr ""
 
-#: includes/Utilities/Options.php:1116
+#: includes/Utilities/Options.php:1122
 msgid "Map is not configured."
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, mid-sentence, e.g. "location" or "program"
-#: includes/Utilities/Options.php:1118
+#: includes/Utilities/Options.php:1124
 #, php-format
 msgid "No coordinates are set for this %s."
 msgstr ""
 
-#: includes/Utilities/Options.php:1119
+#: includes/Utilities/Options.php:1125
 msgid "The map could not be loaded."
 msgstr ""
 
-#: includes/Utilities/Options.php:1123
+#: includes/Utilities/Options.php:1129
 msgid "Loading…"
 msgstr ""
 
-#: includes/Utilities/Options.php:1124
+#: includes/Utilities/Options.php:1130
 msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: build/blocks/location-details/index.js:1
 #: build/blocks/location-details/index.js:3
-#: src/blocks/location-details/edit.jsx:21
-#: src/blocks/location-details/index.js:27
 msgid "Location"
 msgstr ""
 
 #: build/blocks/location-details/index.js:3
-#: src/blocks/location-details/edit.jsx:22
 msgid "location"
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, mid-sentence, e.g. "location" or "program"
 #: build/blocks/location-details/index.js:5
-#: src/blocks/location-details/edit.jsx:32
 #, js-format
 msgid "Shows the address, hours, contact info, and categories of the %s being viewed. There is nothing to configure here. This placeholder only appears in the editor."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:21
 msgid "Image"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:23
 msgid "Directions"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:26
 msgid "Website"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:29
 msgid "Excerpt"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:65
 msgid "Radius"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:74
-#: src/blocks/locfinder-map/edit.jsx:605
 msgid "Open/Closed Status"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:87
-#: src/blocks/locfinder-map/edit.jsx:473
-#: src/blocks/locfinder-map/edit.jsx:477
 msgid "Bottom"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:88
-#: src/blocks/locfinder-map/edit.jsx:474
 msgid "Left"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:89
-#: src/blocks/locfinder-map/edit.jsx:475
 msgid "Right"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:1
-#: src/blocks/locfinder-map/edit.jsx:101
 msgid "site default"
 msgstr ""
 
 #. translators: 1: results position (Bottom/Left/Right). 2: results per page, either a number or the words "site default".
 #: build/blocks/locfinder-map/index.js:2
-#: src/blocks/locfinder-map/edit.jsx:107
 #, js-format
 msgid "%1$s, List, %2$s per page"
 msgstr ""
 
 #. translators: 1: results position (Bottom/Left/Right). 2: number of grid columns. 3: results per page, either a number or the words "site default".
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:113
 #, js-format
 msgid "%1$s, Grid, %2$d columns, %3$s per page"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:124
 msgid "No filters enabled"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:132
 msgid "Showing"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:135
 msgid "No fields explicitly enabled"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:200
 msgid "Search Options"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:204
 msgid "Keyword Search"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:213
-#: src/blocks/locfinder-map/edit.jsx:250
-#: src/blocks/locfinder-map/edit.jsx:287
-#: src/blocks/locfinder-map/edit.jsx:303
-#: src/blocks/locfinder-map/edit.jsx:329
-#: src/blocks/locfinder-map/edit.jsx:343
-#: src/blocks/locfinder-map/edit.jsx:386
 msgid "Leave blank to use the plugin default."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:224
 msgid "Address Search"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:229
 msgid "Requires Google Maps to be enabled in Location Finder plugin settings."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:260
 msgid "Radius Search"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:275
 msgid "-1 = use the site default. 0 = pre-select \"Any distance.\" No maximum is enforced on the server, this field's 500 cap is just a UI limit for the slider."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:283
 msgid "Radius Field Label"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:299
 msgid "\"Any Distance\" Option Text"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:319
 msgid "Category Search"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:328
 msgid "Category Field Label"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:339
 msgid "\"All Categories\" Option Text"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:356
 msgid "Category Taxonomy"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:360
 msgid "Use site default"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:378
 msgid "Let visitors filter by any taxonomy, such as service area or amenity."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:398
 msgid "Results Display"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:402
 msgid "Title HTML Tag"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:405
 msgid "H2"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:406
 msgid "H3"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:407
 msgid "H4"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:408
 msgid "H5"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:409
 msgid "H6"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:420
 msgid "Use plugin default"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:428
 msgid "Date (Newest First)"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:3
-#: src/blocks/locfinder-map/edit.jsx:432
 msgid "Random"
 msgstr ""
 
 #. translators: %s: the site-wide default value for this control — a layout name (Grid/List) or a position name (Bottom/Left/Right), depending on which dropdown this label appears in.
 #: build/blocks/locfinder-map/index.js:4
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:445
-#: src/blocks/locfinder-map/edit.jsx:468
 #, js-format
 msgid "Use site default (%s)"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:504
 msgid "Grid Columns"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:5
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:514
-#: src/blocks/locfinder-map/edit.jsx:557
 msgid "Not used while the layout above is List."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:5
-#: src/blocks/locfinder-map/edit.jsx:526
 msgid "Results Columns"
 msgstr ""
 
 #. translators: %d: number of columns, 1 or 2, the site-wide Results Columns setting.
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:532
 #, js-format
 msgid "Use site default (%d)"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:565
 msgid "Full Width"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:581
 msgid "0 = use the site default. Clamped to 100 on the server regardless of this value."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:589
 msgid "Show Fields"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:615
 msgid "Show an “Open Now” or “Closed Now” badge based on each result’s weekly hours."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:623
 msgid "Link Title"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:636
 msgid "Leave blank to use the site setting."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:649
 msgid "Map Pin"
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
-#: src/blocks/locfinder-map/edit.jsx:668
 msgid "Reset to default"
 msgstr ""
 
 #: build/blocks/location-details/block.json
-#: src/blocks/location-details/block.json
 msgctxt "block title"
 msgid "Location Details"
 msgstr ""
 
 #: build/blocks/location-details/block.json
-#: src/blocks/location-details/block.json
 msgctxt "block description"
 msgid "Shows the address, hours, contact info, and categories on the single page template. Server-rendered."
 msgstr ""
 
 #: build/blocks/locfinder-map/block.json
-#: src/blocks/locfinder-map/block.json
 msgctxt "block title"
 msgid "Location Finder"
 msgstr ""
 
 #: build/blocks/locfinder-map/block.json
-#: src/blocks/locfinder-map/block.json
 msgctxt "block description"
 msgid "Displays a searchable Location Finder directory, with an optional map."
 msgstr ""

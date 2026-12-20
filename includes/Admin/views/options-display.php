@@ -22,9 +22,10 @@ if (!defined('ABSPATH')) {
 	<div class="locfinder-admin__toolbar">
 		<?php if (!empty($tabs) && is_array($tabs)) : ?>
 			<nav class="nav-tab-wrapper locfinder-admin__tabs" aria-label="<?php esc_attr_e('Location Finder settings', 'locfinder'); ?>">
-				<?php foreach ($tabs as $slug => $label) :
+				<?php
+				foreach ($tabs as $slug => $label) :
 					$active = ($slug === $currentPageSlug);
-				?>
+					?>
 					<a class="nav-tab<?php echo $active ? ' nav-tab-active' : ''; ?>"
 						href="<?php echo esc_url(menu_page_url($slug, false)); ?>"
 						<?php echo $active ? 'aria-current="page"' : ''; ?>>

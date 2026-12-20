@@ -104,17 +104,17 @@ class Sanitizer {
 	 *
 	 * @param  string $input    Submitted value.
 	 * @param  array  $choices  Allowed values or value-to-label map.
-	 * @param  string $default  Fallback when the value is not allowed.
+	 * @param  string $fallback Fallback when the value is not allowed.
 	 * @return string           Validated value or fallback.
 	 */
-	public static function select(string $input, array $choices, string $default = ''): string {
+	public static function select(string $input, array $choices, string $fallback = ''): string {
 		$in = sanitize_key($input);
 
 		$allowed = wp_is_numeric_array($choices)
 			? array_map('sanitize_key', array_map('strval', $choices))
 			: array_map('sanitize_key', array_keys($choices));
 
-		return in_array($in, $allowed, true) ? $in : $default;
+		return in_array($in, $allowed, true) ? $in : $fallback;
 	}
 
 	/**
@@ -143,7 +143,7 @@ class Sanitizer {
 
 		if (preg_match('/^\s*(\d+)\s*(px|em|rem|vh|vw|%)?\s*$/i', $input, $matches)) {
 			$unit  = (($matches[2] ?? '') !== '') ? strtolower($matches[2]) : 'px';
-			$value = match($unit) {
+			$value = match ($unit) {
 				'vh', 'vw', '%' => max(1, min(100, (int) $matches[1])),
 				default         => max(100, min(2000, (int) $matches[1])),
 			};

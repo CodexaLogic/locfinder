@@ -59,21 +59,22 @@ class Data extends Base {
 	/**
 	 * Renders the geocode cache TTL field.
 	 *
-	 * Controls how long geocoding results are cached in seconds.
-	 * Minimum is 60 seconds, default is one week (604800 seconds).
+	 * How long a search's results are saved, in seconds: 60 to one day,
+	 * default one hour.
 	 *
 	 * @return void
 	 */
 	public function renderGeocodeCacheTtl(): void {
-		$val  = (int) $this->getPageOption('geocode_cache_ttl', WEEK_IN_SECONDS);
+		// A value saved before the one-day limit shows as one day.
+		$val  = min(DAY_IN_SECONDS, (int) $this->getPageOption('geocode_cache_ttl', HOUR_IN_SECONDS));
 		$name = $this->getOptionName() . '[geocode_cache_ttl]';
 
 		printf(
-			'<input id="geocode_cache_ttl" type="number" min="60" step="60" name="%1$s" value="%2$s" />
+			'<input id="geocode_cache_ttl" type="number" min="60" max="86400" step="60" name="%1$s" value="%2$s" />
 			<p class="description">%3$s</p>',
 			esc_attr($name),
 			esc_attr($val),
-			esc_html__('Controls how long geocoding results are cached. Minimum 60. Default is one week (604800).', 'locfinder')
+			esc_html__('How long search results are saved. 60 to 86400 (one day). Default is 3600 (one hour).', 'locfinder')
 		);
 	}
 
@@ -105,8 +106,8 @@ class Data extends Base {
 		$out = $existing;
 
 		$out['geocode_cache_ttl'] = isset($options['geocode_cache_ttl'])
-			? max(60, min(YEAR_IN_SECONDS, (int) $options['geocode_cache_ttl']))
-			: (int) ($existing['geocode_cache_ttl'] ?? WEEK_IN_SECONDS);
+			? max(60, min(DAY_IN_SECONDS, (int) $options['geocode_cache_ttl']))
+			: (int) ($existing['geocode_cache_ttl'] ?? HOUR_IN_SECONDS);
 
 		$out['coordinate_precision'] = isset($options['coordinate_precision'])
 			? max(4, min(7, (int) $options['coordinate_precision']))

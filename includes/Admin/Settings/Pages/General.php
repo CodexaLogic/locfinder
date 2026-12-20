@@ -457,7 +457,9 @@ class General extends Base {
 			'option_none_value' => '0',
 		]);
 
-		if ($val > 0 && ($url = get_permalink($val))) {
+		$url = $val > 0 ? get_permalink($val) : false;
+
+		if ($url) {
 			printf(
 				'<p class="description"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
 				esc_url($url),

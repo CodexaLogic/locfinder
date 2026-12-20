@@ -198,12 +198,12 @@ abstract class Base {
 	 * read values it is responsible for saving.
 	 *
 	 * @param  string $key      The option key to retrieve.
-	 * @param  mixed  $default  Fallback if the key is missing.
-	 * @return mixed            The stored value, or $default if not set.
+	 * @param  mixed  $fallback Fallback if the key is missing.
+	 * @return mixed            The stored value, or $fallback if not set.
 	 */
-	protected function getPageOption(string $key, mixed $default = ''): mixed {
+	protected function getPageOption(string $key, mixed $fallback = ''): mixed {
 		$opts = get_option($this->getOptionName(), []);
 		$opts = is_array($opts) ? $opts : [];
-		return $opts[$key] ?? $default;
+		return $opts[$key] ?? $fallback;
 	}
 }

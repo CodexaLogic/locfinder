@@ -124,11 +124,11 @@ class Options {
 	 * Gets a single option value by key.
 	 *
 	 * @param  string $key     The option key to retrieve.
-	 * @param  mixed  $default Fallback value if the key is not set.
-	 * @return mixed  The stored value, or $default if not set.
+	 * @param  mixed  $fallback Fallback value if the key is not set.
+	 * @return mixed  The stored value, or $fallback if not set.
 	 */
-	public static function getOption(string $key, mixed $default = ''): mixed {
-		return self::getAllOptions()[$key] ?? $default;
+	public static function getOption(string $key, mixed $fallback = ''): mixed {
+		return self::getAllOptions()[$key] ?? $fallback;
 	}
 
 	/**
@@ -448,42 +448,47 @@ class Options {
 		$lng = self::getOption('default_center_lng', '');
 
 		if (is_numeric($lat) && is_numeric($lng)) {
-			return self::$resolvedDefaultCenter = [
+			self::$resolvedDefaultCenter = [
 				'lat' => max(-90, min(90, (float) $lat)),
 				'lng' => max(-180, min(180, (float) $lng)),
 			];
+
+			return self::$resolvedDefaultCenter;
 		}
 
 		$averaged = (new LocationRepository())->getAverageCoordinates();
 
 		if ($averaged !== null) {
-			return self::$resolvedDefaultCenter = [
+			self::$resolvedDefaultCenter = [
 				'lat' => max(-90, min(90, $averaged['lat'])),
 				'lng' => max(-180, min(180, $averaged['lng'])),
 			];
+
+			return self::$resolvedDefaultCenter;
 		}
 
 		$timezoneString = (string) get_option('timezone_string', '');
 
-		if ($timezoneString !== '') {
-			try {
-				$location = (new \DateTimeZone($timezoneString))->getLocation();
+		// Only a name PHP knows, so DateTimeZone can't throw.
+		if ($timezoneString !== '' && in_array($timezoneString, \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true)) {
+			$location = (new \DateTimeZone($timezoneString))->getLocation();
 
-				if (is_array($location) && is_numeric($location['latitude'] ?? null) && is_numeric($location['longitude'] ?? null)) {
-					return self::$resolvedDefaultCenter = [
-						'lat' => max(-90, min(90, (float) $location['latitude'])),
-						'lng' => max(-180, min(180, (float) $location['longitude'])),
-					];
-				}
-			} catch (\Exception $e) {
-				// Invalid timezone string, fall through to the hardcoded default below.
+			if (is_array($location) && is_numeric($location['latitude'] ?? null) && is_numeric($location['longitude'] ?? null)) {
+				self::$resolvedDefaultCenter = [
+					'lat' => max(-90, min(90, (float) $location['latitude'])),
+					'lng' => max(-180, min(180, (float) $location['longitude'])),
+				];
+
+				return self::$resolvedDefaultCenter;
 			}
 		}
 
-		return self::$resolvedDefaultCenter = [
+		self::$resolvedDefaultCenter = [
 			'lat' => 39.8283,
 			'lng' => -98.5795,
 		];
+
+		return self::$resolvedDefaultCenter;
 	}
 
 	/**
@@ -877,12 +882,13 @@ class Options {
 	}
 
 	/**
-	 * Gets the configured cache TTL for geocoding results.
+	 * Gets how long a search's results are saved. A value saved before the
+	 * one-day limit, such as the old one-week default, counts as one day.
 	 *
-	 * @return int Cache TTL in seconds, clamped between 0 and YEAR_IN_SECONDS.
+	 * @return int Seconds, 0 to DAY_IN_SECONDS. Default HOUR_IN_SECONDS.
 	 */
 	public static function getGeocodeCacheTtl(): int {
-		return max(0, min(YEAR_IN_SECONDS, (int) self::getOption('geocode_cache_ttl', WEEK_IN_SECONDS)));
+		return max(0, min(DAY_IN_SECONDS, (int) self::getOption('geocode_cache_ttl', HOUR_IN_SECONDS)));
 	}
 
 	/**

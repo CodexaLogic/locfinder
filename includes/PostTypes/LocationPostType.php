@@ -151,7 +151,7 @@ class LocationPostType {
 				'singular_name' => __('Category', 'locfinder'),
 				'hierarchical'  => true,
 				'rewrite'       => ['slug' => 'location-category', 'with_front' => false],
-			]
+			],
 		];
 
 		foreach ($taxonomies as $slug => $args) {

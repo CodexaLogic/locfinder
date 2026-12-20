@@ -9,7 +9,7 @@
  */
 
 import { ensureMaps } from "./google-loader.js";
-import { escapeHtml, escapeUrl } from "./utils.js";
+import { escapeHtml, escapeUrl, toLatLng } from "./utils.js";
 import { GridAlgorithm, MarkerClusterer } from "@googlemaps/markerclusterer";
 
 /** Miles to meters conversion factor. */
@@ -17,6 +17,20 @@ const METERS_PER_MILE = 1609.34;
 
 /** Kilometers to meters conversion factor. */
 const METERS_PER_KM = 1000;
+
+/** A custom pin icon's size, and its size when active, in px. */
+const ICON_SIZE = 32;
+const ACTIVE_ICON_SIZE = 40;
+
+/** A legacy circle pin's radius, and its radius when active. */
+const PIN_SCALE = 8;
+const ACTIVE_PIN_SCALE = 10;
+
+/** A legacy circle pin's outline when active, in px. */
+const ACTIVE_STROKE_WEIGHT = 3;
+
+/** A cluster badge's size, in px. */
+const CLUSTER_SIZE = 52;
 
 /**
  * Creates a pin element for AdvancedMarkerElement.
@@ -45,7 +59,7 @@ function createPinElement(
 	el.className = `lf-marker${isActive ? " lf-marker--active" : ""}${safeIconUrl ? " lf-marker--custom-icon" : ""}`;
 
 	el.innerHTML = safeIconUrl
-		? `<img src="${safeIconUrl}" alt="" width="${isActive ? 40 : 32}" height="${isActive ? 40 : 32}" class="lf-marker__icon" style="object-fit: contain;" />`
+		? `<img src="${safeIconUrl}" alt="" width="${isActive ? ACTIVE_ICON_SIZE : ICON_SIZE}" height="${isActive ? ACTIVE_ICON_SIZE : ICON_SIZE}" class="lf-marker__icon" style="object-fit: contain;" />`
 		: `<svg viewBox="0 0 24 36" width="24" height="36" aria-hidden="true">
         <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24S24 21 24 12C24 5.4 18.6 0 12 0z" fill="${safeColor}"${strokeAttr}/>
         <circle cx="12" cy="12" r="5" fill="white"/>
@@ -73,7 +87,7 @@ function legacyMarkerIcon(
 	iconUrl = ""
 ) {
 	if (iconUrl) {
-		const size = isActive ? 40 : 32;
+		const size = isActive ? ACTIVE_ICON_SIZE : ICON_SIZE;
 		return {
 			url: iconUrl,
 			scaledSize: new google.maps.Size(size, size),
@@ -85,8 +99,8 @@ function legacyMarkerIcon(
 		fillColor: color,
 		fillOpacity: 1,
 		strokeColor: isActive ? "#ffffff" : highContrast ? "#000000" : color,
-		strokeWeight: isActive ? 3 : highContrast ? 2 : 1,
-		scale: isActive ? 10 : 8,
+		strokeWeight: isActive ? ACTIVE_STROKE_WEIGHT : highContrast ? 2 : 1,
+		scale: isActive ? ACTIVE_PIN_SCALE : PIN_SCALE,
 	};
 }
 
@@ -128,8 +142,8 @@ function legacyClusterIcon(color) {
 
 	return {
 		url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`,
-		scaledSize: new google.maps.Size(52, 52),
-		anchor: new google.maps.Point(26, 26),
+		scaledSize: new google.maps.Size(CLUSTER_SIZE, CLUSTER_SIZE),
+		anchor: new google.maps.Point(CLUSTER_SIZE / 2, CLUSTER_SIZE / 2),
 	};
 }
 
@@ -562,22 +576,13 @@ export async function initMap(config = {}) {
 			permalink = "",
 		} = location;
 
-		const latNum = typeof lat === "number" ? lat : parseFloat(lat);
-		const lngNum = typeof lng === "number" ? lng : parseFloat(lng);
+		const position = toLatLng(lat, lng);
 
-		if (
-			!Number.isFinite(latNum) ||
-			!Number.isFinite(lngNum) ||
-			latNum < -90 ||
-			latNum > 90 ||
-			lngNum < -180 ||
-			lngNum > 180
-		) {
+		if (!position) {
 			return null;
 		}
 
 		const { color, iconUrl } = resolveLocationStyle(location);
-		const position = { lat: latNum, lng: lngNum };
 		let marker;
 
 		if (useAdvanced) {
@@ -606,8 +611,8 @@ export async function initMap(config = {}) {
 		marker.permalink = permalink;
 		marker.color = color;
 		marker.iconUrl = iconUrl;
-		marker.lat = latNum;
-		marker.lng = lngNum;
+		marker.lat = position.lat;
+		marker.lng = position.lng;
 
 		return marker;
 	}
