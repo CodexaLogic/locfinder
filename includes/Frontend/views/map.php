@@ -95,7 +95,7 @@ $searchButtonLabel  = sanitize_text_field($atts['search_button_label']);
 // Result settings.
 $titleHtmlTag  = in_array($atts['title_html_tag'], ['h2', 'h3', 'h4', 'h5', 'h6'], true) ? $atts['title_html_tag'] : 'h2';
 $order         = in_array(strtoupper($atts['order']), ['ASC', 'DESC'], true) ? strtoupper($atts['order']) : 'ASC';
-$orderby       = in_array($atts['orderby'], ['date', 'meta_value', 'post_title', 'rand'], true) ? sanitize_key($atts['orderby']) : 'post_title';
+$orderby       = in_array($atts['orderby'], ['date', 'post_title', 'rand'], true) ? sanitize_key($atts['orderby']) : 'post_title';
 $resultsLayout = in_array($atts['results_layout'], ['grid', 'list'], true)
 	? $atts['results_layout']
 	: Options::getResultsLayout();

@@ -6,7 +6,7 @@ Tags: store locator, location finder, resource directory, business directory, go
 Requires at least: 6.5
 Requires PHP:      8.0
 Tested up to:      7.2
-Stable tag:        1.7.0
+Stable tag:        1.8.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,7 @@ Full documentation and setup guide: [https://codexalogic.com/documentation/getti
 * A custom result layout: choose which details each result shows, in any order, with your own text.
 * Custom map styling (JSON), custom pin icons, and per-category pin colors and icons.
 * Show an "Open Now" or "Closed Now" badge based on each listing's hours and your site's timezone.
+* Import locations from a CSV file to add or update many at once, and export them to back them up or move them to another site.
 
 = Use Cases =
 **Store and Branch Locator**
@@ -77,7 +78,7 @@ Display the search form and results, with an optional map:
 
 [locfinder]
 
-Every shortcode attribute is optional and falls back to your Location Finder settings when left out, so `[locfinder]` alone works right out of the box. Attributes let you override those settings for a single instance, including which search fields appear, sort order, results layout, and which listing details are shown, for example:
+Every shortcode attribute is optional. Left out, an attribute uses your Location Finder setting where there is one, such as the results layout, results per page and search labels, and its built-in default otherwise, so `[locfinder]` alone works right out of the box. Attributes let you override those settings for a single instance, including which search fields appear, sort order, results layout, and which listing details are shown, for example:
 
 [locfinder show_hours="0" grid_cols="2"]
 
@@ -161,6 +162,13 @@ Yes. Use the `locfinder` text domain and place translation files in the `/langua
 8. The Location Finder block in the WordPress editor, with every display option easily configurable.
 
 == Changelog ==
+
+= 1.8.0 =
+* Improved: The Shortcodes tab is redesigned. Each group of attributes has its own card with an example, a filter finds an attribute by name or description, and every example has a copy button.
+* Improved: The Shortcodes tab says which attributes use your saved settings and which have a fixed default.
+* New: Developer method `LocationMeta::saveFields()` saves a location's address, coordinates, contact details and hours, for add-ons that create locations, such as an import.
+* Fixed: Links styled as buttons, and the active settings tab, keep their own text color after they've been visited.
+* Fixed: The shortcode documentation listed `meta_value` for `orderby`, which never sorted anything. The shortcode no longer accepts it, and the `show_hours` example now turns hours on.
 
 = 1.7.0 =
 * New: Developer filter `locfinder/max_search_ids` sets how many matching listings a search looks at, newest first. The default is 5,000.

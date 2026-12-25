@@ -18,9 +18,12 @@ if (!defined('ABSPATH')) {
  */
 class Shortcodes extends Base {
 
+	/** The page's slug, also used to load its script. */
+	public const SLUG = 'locfinder_shortcodes';
+
 	/** @inheritDoc */
 	public function getSlug(): string {
-		return 'locfinder_shortcodes';
+		return self::SLUG;
 	}
 
 	/** @inheritDoc */

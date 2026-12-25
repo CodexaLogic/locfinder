@@ -2,40 +2,40 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Location Finder – Store Locator & Resource Directory 1.7.0\n"
+"Project-Id-Version: Location Finder – Store Locator & Resource Directory 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/locfinder\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T22:20:00+00:00\n"
+"POT-Creation-Date: \n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: locfinder\n"
 
 #. Plugin Name of the plugin
-#: locfinder.php
+#: locfinder.php:3
 msgid "Location Finder – Store Locator & Resource Directory"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: locfinder.php
+#: locfinder.php:4
 msgid "https://codexalogic.com/products/locfinder"
 msgstr ""
 
 #. Description of the plugin
-#: locfinder.php
+#: locfinder.php:5
 msgid "Launch a store locator or directory of services and resources on your site in minutes with search, filters, flexible layouts and optional Google Maps."
 msgstr ""
 
 #. Author of the plugin
-#: locfinder.php
+#: locfinder.php:9
 msgid "Codexa"
 msgstr ""
 
 #. Author URI of the plugin
-#: locfinder.php
+#: locfinder.php:10
 msgid "https://codexalogic.com"
 msgstr ""
 
@@ -46,53 +46,77 @@ msgstr ""
 msgid "Location Finder"
 msgstr ""
 
+#. translators: 1: Attributes shown. 2: All attributes.
 #: includes/Admin/Admin.php:382
+#, php-format
+msgid "Showing %1$d of %2$d"
+msgstr ""
+
+#. translators: %s: What was typed in the filter.
+#: includes/Admin/Admin.php:384
+#, php-format
+msgid "No attributes match “%s”."
+msgstr ""
+
+#. translators: %s: The shortcode or attribute copied.
+#: includes/Admin/Admin.php:386
+#, php-format
+msgid "Copied %s"
+msgstr ""
+
+#: includes/Admin/Admin.php:387
+msgid "Couldn’t copy. The text is selected, so you can copy it yourself."
+msgstr ""
+
+#: includes/Admin/Admin.php:402
 msgid "Clearing cache…"
 msgstr ""
 
-#: includes/Admin/Admin.php:383
+#: includes/Admin/Admin.php:403
 msgid "Cache cleared."
 msgstr ""
 
-#: includes/Admin/Admin.php:384
+#: includes/Admin/Admin.php:404
 msgid "An error occurred."
 msgstr ""
 
-#: includes/Admin/Admin.php:385
+#: includes/Admin/Admin.php:405
 msgid "Request failed. Check your connection."
 msgstr ""
 
-#: includes/Admin/Admin.php:394
+#: includes/Admin/Admin.php:414
 msgid "Select Icon"
 msgstr ""
 
-#: includes/Admin/Admin.php:395
+#: includes/Admin/Admin.php:415
 msgid "Use this icon"
 msgstr ""
 
-#: includes/Admin/Admin.php:396
+#: includes/Admin/Admin.php:416
 #: includes/Admin/FieldRenderer.php:76
 msgid "No icon set."
 msgstr ""
 
-#: includes/Admin/Admin.php:454
-msgid "Available in Pro"
-msgstr ""
-
-#: includes/Admin/Admin.php:457
+#: includes/Admin/Admin.php:467
+#: includes/Admin/Admin.php:492
 #: build/blocks/locfinder-map/index.js:1
 msgid "Pro"
 msgstr ""
 
-#: includes/Admin/Admin.php:458
+#: includes/Admin/Admin.php:489
+msgid "Available in Pro"
+msgstr ""
+
+#: includes/Admin/Admin.php:493
 #: build/blocks/locfinder-map/index.js:1
 msgid "Learn more"
 msgstr ""
 
-#: includes/Admin/Admin.php:480
+#: includes/Admin/Admin.php:514
 #: includes/Admin/Settings/Pages/General.php:262
 #: includes/Admin/Settings/Pages/General.php:270
 #: includes/Admin/Settings/Pages/General.php:316
+#: includes/Admin/views/shortcode-documentation.php:136
 #: includes/Frontend/Frontend.php:565
 #: build/blocks/locfinder-map/index.js:1
 msgid "(opens in a new tab)"
@@ -171,6 +195,7 @@ msgid "Assertive"
 msgstr ""
 
 #: includes/Admin/Settings/Pages/Accessibility.php:175
+#: includes/Admin/views/shortcode-documentation.php:20
 msgid "Off"
 msgstr ""
 
@@ -839,7 +864,8 @@ msgstr ""
 msgid "Distance sorting only applies when a radius search is performed."
 msgstr ""
 
-#: includes/Admin/Settings/Pages/Shortcodes.php:28
+#: includes/Admin/Settings/Pages/Shortcodes.php:31
+#: includes/Admin/views/shortcode-documentation.php:122
 msgid "Shortcodes"
 msgstr ""
 
@@ -986,197 +1012,233 @@ msgstr ""
 msgid "Save and continue"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:16
+#: includes/Admin/views/shortcode-documentation.php:19
+msgid "On"
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:21
 msgid "Site setting"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:17
-msgid "Available with the Pro add-on"
+#: includes/Admin/views/shortcode-documentation.php:27
+msgid "Search form"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:22
-msgid "Use the shortcode below to display the search form, map, and results on any page or post. Attributes can override the settings you saved in the admin."
+#: includes/Admin/views/shortcode-documentation.php:30
+msgid "Show or hide the keyword field."
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:25
-msgid "Basic shortcode"
+#: includes/Admin/views/shortcode-documentation.php:31
+msgid "Show or hide the address field. Requires Google Maps."
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:28
-msgid "Examples with attributes"
+#: includes/Admin/views/shortcode-documentation.php:32
+msgid "Show or hide the distance dropdown. Requires Google Maps."
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:37
-msgid "Attribute Reference"
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:38
-msgid "Booleans accept 1/0, true/false, or yes/no. Any attribute left out falls back to the matching site-wide setting."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:44
-msgid "Attribute"
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:45
-msgid "Default"
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:46
-msgid "Description"
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:47
-msgid "Example"
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:54
-msgid "Show or hide the keyword search input."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:61
-msgid "Show or hide the address search input (if Google Maps is enabled under Location Finder → General)."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:69
-msgid "Show or hide the radius dropdown (if Google Maps is enabled under Location Finder → General)."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:76
+#: includes/Admin/views/shortcode-documentation.php:33
 msgid "Show or hide the category dropdown."
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:82
-msgid "Placeholder text for the keyword search input."
+#: includes/Admin/views/shortcode-documentation.php:34
+msgid "Set the distance selected when the page loads. 0 means any distance, and other values use the closest distance in the dropdown."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:35
+msgid "Filter by another taxonomy registered for locations. To use it in the block editor too, register it with show_in_rest."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:39
+msgid "Search labels and text"
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:42
+msgid "Set the placeholder in the keyword field."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:43
+msgid "Set the placeholder in the address field."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:44
+msgid "Set the text on the search button."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:45
+msgid "Set the screen reader label for the distance dropdown."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:46
+msgid "Set the screen reader label for the category dropdown."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:47
+msgid "Set the first option in the distance dropdown."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:48
+msgid "Set the first option in the category dropdown."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:52
+msgid "Results layout"
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:55
+msgid "Display results in a grid or list."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:56
+msgid "Place results below, left or right of the map."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:57
+msgid "Set the number of columns in the grid."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:58
+msgid "Set 1 or 2 columns when results are beside the map."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:59
+msgid "Use the full width on desktop when results are beside the map."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:60
+msgid "Set how many results appear per page."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:61
+msgid "Sort by post_title, date or rand."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:62
+msgid "Set the sort direction, ASC or DESC."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:66
+msgid "Result details"
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:69
+msgid "Show the thumbnail image."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:70
+msgid "Show a short excerpt."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:71
+msgid "Show the address."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:72
+msgid "Show the phone number."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:73
+msgid "Show the email address."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:74
+msgid "Show the website link."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:75
+msgid "Show the opening hours."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:76
+msgid "Show the category list."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:77
+msgid "Show the directions link."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:78
+msgid "Show the Open now or Closed now badge."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:79
+msgid "Link the title to the location’s page."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:80
+msgid "Set the HTML tag for titles."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:81
+msgid "Set the text of the View details link."
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:85
+#: includes/Frontend/Frontend.php:910
+msgid "Map"
 msgstr ""
 
 #: includes/Admin/views/shortcode-documentation.php:88
-msgid "Placeholder text for the address search input."
+msgid "Set the pin color for this map."
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:94
-msgid "Label for the search form's submit button."
+#. translators: %s: The shortcode or attribute being copied.
+#: includes/Admin/views/shortcode-documentation.php:114
+#, php-format
+msgid "Copy %s"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:100
-msgid "Screen-reader label for the radius dropdown."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:106
-msgid "Screen-reader label for the category dropdown."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:112
-msgid "Text shown as the first option in the radius dropdown when no distance is selected."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:118
-msgid "Text shown as the first option in the category dropdown when no category is selected."
+#: includes/Admin/views/shortcode-documentation.php:123
+msgid "Add a location finder to any page or post."
 msgstr ""
 
 #: includes/Admin/views/shortcode-documentation.php:124
-msgid "Pre-selects a radius in the dropdown on page load (0 = \"Any distance\"). If the value isn't one of the configured radius options, the closest available option is used instead."
+msgid "In the block editor, the Location Finder block has the same options with previews."
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:130
-msgid "Results layout: \"grid\" or \"list\". Any other value (including omitting the attribute) uses the site-wide setting."
+#: includes/Admin/views/shortcode-documentation.php:128
+msgid "Basic"
+msgstr ""
+
+#: includes/Admin/views/shortcode-documentation.php:132
+msgid "With Pro"
 msgstr ""
 
 #: includes/Admin/views/shortcode-documentation.php:136
-msgid "Where results appear relative to the map: \"bottom\", \"left\", or \"right\". Any other value (including omitting the attribute) uses the site-wide setting."
+msgid "Get Location Finder Pro"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:142
-msgid "Number of columns in the results grid. Has no effect when results_layout resolves to \"list\"."
+#: includes/Admin/views/shortcode-documentation.php:145
+msgid "Attributes"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:148
-msgid "Number of result columns when results_position is \"left\" or \"right\" (1 or 2). Has no effect when Position is \"bottom\"."
+#: includes/Admin/views/shortcode-documentation.php:146
+msgid "On and off accept 1/0, true/false or yes/no. Leave one out to use its default."
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:154
-msgid "Makes the map and results full width on desktop instead of following your theme's content width. Has no effect when results_position is \"bottom\"."
+#: includes/Admin/views/shortcode-documentation.php:149
+msgid "Filter attributes"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:160
-msgid "Number of results shown per page."
+#: includes/Admin/views/shortcode-documentation.php:150
+msgid "e.g. radius, label, hours"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:166
-msgid "Show a short excerpt for each result."
+#: includes/Admin/views/shortcode-documentation.php:163
+msgid "Attribute"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:172
-msgid "Show or hide the thumbnail image for each result."
+#: includes/Admin/views/shortcode-documentation.php:164
+msgid "Description"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:178
-msgid "Show or hide the address for each result."
+#: includes/Admin/views/shortcode-documentation.php:165
+msgid "Example"
 msgstr ""
 
-#: includes/Admin/views/shortcode-documentation.php:184
-msgid "Show or hide the directions link for each result."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:190
-msgid "Show or hide the phone number for each result."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:196
-msgid "Show or hide the email address for each result."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:202
-msgid "Show or hide the website link for each result."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:208
-msgid "Show or hide the hours for each result."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:214
-msgid "Show or hide the category list for each result."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:220
-msgid "Text for each result's \"View Details\" link."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:226
-#: build/blocks/locfinder-map/index.js:6
-msgid "Link each result's title to its details page."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:233
-msgid "Show or hide the open/closed status badge for each result."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:242
-msgid "Taxonomy used for the category dropdown and filtering."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:243
-msgid "Values other than locfinder_category are available with the Pro add-on, and the taxonomy must be registered against the locfinder_location post type. To also appear in the block editor, register it with show_in_rest set to true."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:250
-msgid "HTML tag used for the result titles."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:256
-msgid "Sort direction, used together with orderby."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:262
-msgid "Field to sort results by: post_title, date, meta_value, or rand."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:268
-msgid "Sets the map pin color for this instance."
-msgstr ""
-
-#: includes/Admin/views/shortcode-documentation.php:276
-msgid "Tip: When placing shortcodes inside block editors or attributes, wrap with double quotes and escape inner quotes as needed."
+#. translators: %s: The attribute's default, e.g. "On" or "Site setting".
+#: includes/Admin/views/shortcode-documentation.php:176
+#, php-format
+msgid "Default: %s"
 msgstr ""
 
 #: includes/Api/AjaxController.php:170
@@ -1272,12 +1334,12 @@ msgstr ""
 
 #: includes/Frontend/Frontend.php:751
 #: includes/Frontend/Frontend.php:762
-#: includes/PostTypes/LocationMeta.php:195
+#: includes/PostTypes/LocationMeta.php:216
 msgid "Closed"
 msgstr ""
 
 #: includes/Frontend/Frontend.php:753
-#: includes/PostTypes/LocationMeta.php:196
+#: includes/PostTypes/LocationMeta.php:217
 msgid "Open 24 Hours"
 msgstr ""
 
@@ -1291,10 +1353,6 @@ msgstr ""
 #: includes/Frontend/Frontend.php:898
 #, php-format
 msgid "%s details"
-msgstr ""
-
-#: includes/Frontend/Frontend.php:910
-msgid "Map"
 msgstr ""
 
 #. translators: %s: location name
@@ -1348,83 +1406,83 @@ msgid "Location map %s"
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, e.g. "Location" or "Program"
-#: includes/PostTypes/LocationMeta.php:75
+#: includes/PostTypes/LocationMeta.php:96
 #: build/blocks/location-details/index.js:3
 #: build/blocks/location-details/index.js:4
 #, php-format,js-format
 msgid "%s Details"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:115
+#: includes/PostTypes/LocationMeta.php:136
 #: build/blocks/locfinder-map/index.js:1
 msgid "Address"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:124
+#: includes/PostTypes/LocationMeta.php:145
 msgid "Start typing and choose a suggestion, or enter the full address."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:124
+#: includes/PostTypes/LocationMeta.php:145
 msgid "Enter the full street address."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:129
+#: includes/PostTypes/LocationMeta.php:150
 msgid "Choose a suggestion to set the address and coordinates. A full address typed without choosing a suggestion is located automatically when you leave the field."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:130
+#: includes/PostTypes/LocationMeta.php:151
 msgid "Enter the address manually. Turn on Google Maps under Location Finder → General to enable autocomplete and coordinates."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:137
+#: includes/PostTypes/LocationMeta.php:158
 msgid "Suite / Unit / Apt"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:159
+#: includes/PostTypes/LocationMeta.php:180
 msgid "Choose an autocomplete result to set coordinates. The map preview updates automatically."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:164
+#: includes/PostTypes/LocationMeta.php:185
 #: build/blocks/locfinder-map/index.js:1
 msgid "Phone"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:171
+#: includes/PostTypes/LocationMeta.php:192
 msgid "(555) 555-1234 or +44 20 7123 4567"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:175
+#: includes/PostTypes/LocationMeta.php:196
 msgid "For international numbers, include the country code with a leading +."
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:180
+#: includes/PostTypes/LocationMeta.php:201
 #: build/blocks/locfinder-map/index.js:1
 msgid "Email"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:185
+#: includes/PostTypes/LocationMeta.php:206
 msgid "Website URL"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:190
+#: includes/PostTypes/LocationMeta.php:211
 #: build/blocks/locfinder-map/index.js:1
 msgid "Hours"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:194
+#: includes/PostTypes/LocationMeta.php:215
 msgid "Day"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:197
+#: includes/PostTypes/LocationMeta.php:218
 msgid "Opens"
 msgstr ""
 
-#: includes/PostTypes/LocationMeta.php:198
+#: includes/PostTypes/LocationMeta.php:219
 msgid "Closes"
 msgstr ""
 
 #. translators: %s: singular name chosen in settings, mid-sentence, e.g. "location" or "program"
-#: includes/PostTypes/LocationMeta.php:232
+#: includes/PostTypes/LocationMeta.php:253
 #, php-format
 msgid "Check \"Closed\" for days the %s is not open. Check \"Open 24 Hours\" to skip setting specific times. Checking either disables the time fields, since whatever they contain is not saved."
 msgstr ""
@@ -2208,6 +2266,10 @@ msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6
 msgid "Link Title"
+msgstr ""
+
+#: build/blocks/locfinder-map/index.js:6
+msgid "Link each result's title to its details page."
 msgstr ""
 
 #: build/blocks/locfinder-map/index.js:6

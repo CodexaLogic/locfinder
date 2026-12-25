@@ -368,6 +368,26 @@ class Admin {
 			true
 		);
 
+		if ($page === Shortcodes::SLUG) {
+			wp_enqueue_script(
+				LOCFINDER_NAME . '-shortcodes',
+				LOCFINDER_URL . 'build/assets/admin/js/shortcodes.js',
+				[],
+				LOCFINDER_VERSION,
+				true
+			);
+
+			wp_localize_script(LOCFINDER_NAME . '-shortcodes', 'locfinderShortcodes', [
+				/* translators: 1: Attributes shown. 2: All attributes. */
+				'count'   => __('Showing %1$d of %2$d', 'locfinder'),
+				/* translators: %s: What was typed in the filter. */
+				'empty'   => __('No attributes match “%s”.', 'locfinder'),
+				/* translators: %s: The shortcode or attribute copied. */
+				'copied'  => __('Copied %s', 'locfinder'),
+				'failed'  => __('Couldn’t copy. The text is selected, so you can copy it yourself.', 'locfinder'),
+			]);
+		}
+
 		if ($page === 'locfinder_tools') {
 			wp_enqueue_script(
 				LOCFINDER_NAME . '-clear-cache',
@@ -424,6 +444,7 @@ class Admin {
 		$handlesToModify = [
 			LOCFINDER_NAME . '-admin',
 			LOCFINDER_NAME . '-clear-cache',
+			LOCFINDER_NAME . '-shortcodes',
 		];
 
 		if (!in_array($handle, $handlesToModify, true)) {
@@ -431,6 +452,20 @@ class Admin {
 		}
 
 		return Scripts::moduleScriptTag($tag);
+	}
+
+	/**
+	 * The Pro badge: the padlock and "Pro", escaped and ready to print.
+	 *
+	 * @param  string $label Badge text. Default 'Pro'.
+	 * @return string        The badge's markup.
+	 */
+	public static function proBadge(string $label = ''): string {
+		return sprintf(
+			'<span class="locfinder-pro-badge">%1$s%2$s</span>',
+			self::LOCK_ICON,
+			esc_html($label !== '' ? $label : __('Pro', 'locfinder'))
+		);
 	}
 
 	/**
@@ -462,9 +497,8 @@ class Admin {
 		$url         = (string) $args['url'];
 
 		$html = sprintf(
-			'<div class="locfinder-pro-note__line"><span class="locfinder-pro-badge">%1$s%2$s</span><span class="locfinder-pro-note__text">%3$s</span></div>',
-			self::LOCK_ICON,
-			esc_html((string) $args['badgeLabel']),
+			'<div class="locfinder-pro-note__line">%1$s<span class="locfinder-pro-note__text">%2$s</span></div>',
+			self::proBadge((string) $args['badgeLabel']),
 			esc_html((string) $args['title'])
 		);
 

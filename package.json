@@ -1,6 +1,6 @@
 {
 	"name": "locfinder",
-	"version": "1.7.0",
+	"version": "1.8.0",
 	"private": true,
 	"type": "module",
 	"engines": {
@@ -16,6 +16,7 @@
 		"build:blocks": "wp-scripts build --webpack-src-dir=src/blocks --output-path=build/blocks",
 		"bundle": "npm run build && node scripts/bundle.mjs",
 		"prebundle": "find . -path ./node_modules -prune -o -name '.DS_Store' -exec rm -f {} +",
+		"pot": "node scripts/make-pot.mjs",
 		"lint": "npm run lint:js && npm run lint:php",
 		"lint:js": "eslint .",
 		"lint:php": "composer run lint",

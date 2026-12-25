@@ -29,6 +29,27 @@ class LocationMeta {
 	private LocationRepository $repo;
 
 	/**
+	 * The location fields saveFields() reads, named as in the meta box.
+	 *
+	 * @var string[]
+	 */
+	private const FIELDS = [
+		'locfinder_formatted_address',
+		'locfinder_address_2',
+		'locfinder_city',
+		'locfinder_state',
+		'locfinder_postal_code',
+		'locfinder_country_code',
+		'locfinder_latitude',
+		'locfinder_longitude',
+		'locfinder_place_id',
+		'locfinder_phone',
+		'locfinder_email',
+		'locfinder_website_url',
+		'locfinder_hours',
+	];
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -261,7 +282,8 @@ class LocationMeta {
 	/**
 	 * Saves location meta fields when a location post is saved.
 	 *
-	 * Handles nonce verification, capability checks, and sanitization.
+	 * Handles nonce verification and capability checks, then hands the
+	 * submitted fields to saveFields().
 	 *
 	 * @param  int $postId The post ID.
 	 * @return void
@@ -284,30 +306,55 @@ class LocationMeta {
 			return;
 		}
 
+		$fields = [];
+
+		foreach (self::FIELDS as $field) {
+			if (isset($_POST[$field])) {
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each field is sanitized in saveFields().
+				$fields[$field] = wp_unslash($_POST[$field]);
+			}
+		}
+
+		$this->saveFields($postId, $fields);
+	}
+
+	/**
+	 * Sanitizes and saves a location's address, coordinates, contacts and
+	 * hours. Used by the meta box and by add-ons that create locations, such
+	 * as an import. A contact or hours field that's missing is left as it
+	 * is; one that's empty is cleared.
+	 *
+	 * @param  int   $postId The location post ID.
+	 * @param  array $fields Unslashed values keyed as in FIELDS. Hours are
+	 *                       keyed by day, 1 (Monday) to 7, each with
+	 *                       closed, is_24, open and close ("HH:MM").
+	 * @return void
+	 */
+	public function saveFields(int $postId, array $fields): void {
+		$text = static fn (string $key): string => is_scalar($fields[$key] ?? null) ? sanitize_text_field((string) $fields[$key]) : '';
+
 		// Sanitize and prepare location fields.
-		$address2    = sanitize_text_field(wp_unslash($_POST['locfinder_address_2'] ?? ''));
-		$city        = sanitize_text_field(wp_unslash($_POST['locfinder_city'] ?? ''));
-		$state       = sanitize_text_field(wp_unslash($_POST['locfinder_state'] ?? ''));
-		$postalCode  = sanitize_text_field(wp_unslash($_POST['locfinder_postal_code'] ?? ''));
-		$countryCode = strtoupper(substr(sanitize_text_field(wp_unslash($_POST['locfinder_country_code'] ?? '')), 0, 2));
-		$address     = sanitize_text_field(wp_unslash($_POST['locfinder_formatted_address'] ?? ''));
-		$latRaw      = sanitize_text_field(wp_unslash($_POST['locfinder_latitude'] ?? ''));
-		$lngRaw      = sanitize_text_field(wp_unslash($_POST['locfinder_longitude'] ?? ''));
-		$placeId     = sanitize_text_field(wp_unslash($_POST['locfinder_place_id'] ?? ''));
+		$address2    = $text('locfinder_address_2');
+		$city        = $text('locfinder_city');
+		$state       = $text('locfinder_state');
+		$postalCode  = $text('locfinder_postal_code');
+		$countryCode = strtoupper(substr($text('locfinder_country_code'), 0, 2));
+		$address     = $text('locfinder_formatted_address');
+		$latRaw      = $text('locfinder_latitude');
+		$lngRaw      = $text('locfinder_longitude');
+		$placeId     = $text('locfinder_place_id');
 		$precision   = Options::getCoordinatePrecision();
 		$lat         = is_numeric($latRaw) ? round(max(-90.0, min(90.0, (float) $latRaw)), $precision) : null;
 		$lng         = is_numeric($lngRaw) ? round(max(-180.0, min(180.0, (float) $lngRaw)), $precision) : null;
 
-		$hasPhone   = isset($_POST['locfinder_phone']) && sanitize_text_field(wp_unslash($_POST['locfinder_phone'])) !== '';
-		$hasEmail   = isset($_POST['locfinder_email']) && sanitize_email(wp_unslash($_POST['locfinder_email'])) !== '';
-		$hasWebsite = isset($_POST['locfinder_website_url']) && esc_url_raw(wp_unslash($_POST['locfinder_website_url'])) !== '';
-
-		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only used for a boolean emptiness check on nested keys; nothing here is stored or output. The real per-field values are sanitized individually below.
-		$hasHours = isset($_POST['locfinder_hours']) && is_array($_POST['locfinder_hours']) && array_filter(
-			wp_unslash($_POST['locfinder_hours']),
-			static fn($day) => is_array($day) && (!empty($day['closed']) || !empty($day['is_24']) || !empty($day['open']) || !empty($day['close']))
+		$hasPhone   = $text('locfinder_phone') !== '';
+		$hasEmail   = isset($fields['locfinder_email']) && is_scalar($fields['locfinder_email']) && sanitize_email((string) $fields['locfinder_email']) !== '';
+		$hasWebsite = isset($fields['locfinder_website_url']) && is_scalar($fields['locfinder_website_url']) && esc_url_raw((string) $fields['locfinder_website_url']) !== '';
+		$hours      = isset($fields['locfinder_hours']) && is_array($fields['locfinder_hours']) ? $fields['locfinder_hours'] : null;
+		$hasHours   = $hours !== null && array_filter(
+			$hours,
+			static fn ($day) => is_array($day) && (!empty($day['closed']) || !empty($day['is_24']) || !empty($day['open']) || !empty($day['close']))
 		);
-		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 		if ($city === '' && $state === '' && $postalCode === '' && $countryCode === '' && $address === '' && $lat === null && $lng === null
 			&& !$hasPhone && !$hasEmail && !$hasWebsite && !$hasHours) {
@@ -341,29 +388,27 @@ class LocationMeta {
 		$this->repo->upsert($postId, $data);
 
 		// Sanitize and save contact fields.
-		if (isset($_POST['locfinder_phone'])) {
-			$phone = Helper::normalizePhoneNumber(sanitize_text_field(wp_unslash($_POST['locfinder_phone'])));
-			$this->syncContactField($postId, 'locfinder_phone', 'phone', $phone);
+		if (isset($fields['locfinder_phone'])) {
+			$this->syncContactField($postId, 'locfinder_phone', 'phone', Helper::normalizePhoneNumber($text('locfinder_phone')));
 		}
 
-		if (isset($_POST['locfinder_email'])) {
-			$emailRaw = sanitize_email(wp_unslash($_POST['locfinder_email']));
+		if (isset($fields['locfinder_email'])) {
+			$emailRaw = is_scalar($fields['locfinder_email']) ? sanitize_email((string) $fields['locfinder_email']) : '';
 			$email    = ($emailRaw !== '' && is_email($emailRaw)) ? $emailRaw : '';
 			$this->syncContactField($postId, 'locfinder_email', 'email', $email);
 		}
 
-		if (isset($_POST['locfinder_website_url'])) {
-			$url = esc_url_raw(wp_unslash($_POST['locfinder_website_url']));
+		if (isset($fields['locfinder_website_url'])) {
+			$url = is_scalar($fields['locfinder_website_url']) ? esc_url_raw((string) $fields['locfinder_website_url']) : '';
 			$this->syncContactField($postId, 'locfinder_website_url', 'website', $url);
 		}
 
 		// Sanitize and save hours.
-		if (isset($_POST['locfinder_hours']) && is_array($_POST['locfinder_hours'])) {
+		if ($hours !== null) {
 			$locationId = $this->repo->getIdByPostId($postId);
 
 			if ($locationId) {
-				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Array input; each element is sanitized individually inside the loop via absint(), sanitize_text_field() and a strict HH:MM pattern match.
-				foreach (wp_unslash($_POST['locfinder_hours']) as $dayNum => $dayData) {
+				foreach ($hours as $dayNum => $dayData) {
 					$dayNum = absint($dayNum);
 
 					if ($dayNum < 1 || $dayNum > 7 || !is_array($dayData)) {
@@ -372,8 +417,8 @@ class LocationMeta {
 
 					$isClosed = !empty($dayData['closed']);
 					$is24     = !empty($dayData['is_24']);
-					$openRaw  = sanitize_text_field($dayData['open'] ?? '');
-					$closeRaw = sanitize_text_field($dayData['close'] ?? '');
+					$openRaw  = sanitize_text_field((string) ($dayData['open'] ?? ''));
+					$closeRaw = sanitize_text_field((string) ($dayData['close'] ?? ''));
 
 					// Only accept a strict HH:MM match from the time input.
 					$openTime  = preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $openRaw)  ? $openRaw . ':00'  : null;

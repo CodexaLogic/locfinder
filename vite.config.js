@@ -42,6 +42,7 @@ export default defineConfig(({ mode }) => {
 					admin: resolve("src/admin/js/admin.js"),
 					"clear-cache": resolve("src/admin/js/clear-cache.js"),
 					"setup-banner": resolve("src/admin/js/setup-banner.js"),
+					shortcodes: resolve("src/admin/js/shortcodes.js"),
 					public: resolve("src/public/js/public.js"),
 					single: resolve("src/public/js/single.js"),
 				},

@@ -10,6 +10,7 @@
  */
 
 import archiver from "archiver";
+import { execSync } from "node:child_process";
 import {
 	createWriteStream,
 	existsSync,
@@ -178,6 +179,20 @@ if (pkgVersion && pkgVersion !== version) {
 	console.warn(
 		`! package.json version (${pkgVersion}) differs from ${SLUG}.php (${version}).`
 	);
+}
+
+// Regenerate the translation template, so the .pot in the zip matches the
+// zip's code. Runs here, after the build, as in Location Finder Pro.
+try {
+	execSync("npm run pot", { stdio: "inherit" });
+} catch {
+	console.error("✗ npm run pot failed; see the errors above.");
+	process.exit(1);
+}
+
+if (!existsSync(join(ROOT, "languages", `${SLUG}.pot`))) {
+	console.error(`✗ npm run pot did not write languages/${SLUG}.pot.`);
+	process.exit(1);
 }
 
 const ignore = new Set([...ALWAYS_IGNORE, ...readDistignore()]);

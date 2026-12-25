@@ -22,14 +22,17 @@ body.locfinder-settings-screen {
 .locfinder-admin {
 	color: var(--locfinder-gray-800);
 
-	a,
-	a:visited {
+	// Not links styled as buttons or tabs, which set their own colors
+	// below; a visited link would otherwise win and match a primary
+	// button's or the active tab's text to its background.
+	a:not(.button, .nav-tab),
+	a:not(.button, .nav-tab):visited {
 		color: var(--locfinder-primary);
 		font-weight: var(--locfinder-fw-semibold);
 	}
 
-	a:hover,
-	a:focus {
+	a:not(.button, .nav-tab):hover,
+	a:not(.button, .nav-tab):focus {
 		color: var(--locfinder-secondary);
 	}
 
@@ -693,102 +696,295 @@ body.locfinder-settings-screen {
 	}
 }
 
-/* Shortcode documentation */
+/* Shortcode documentation: its own cards, inside the page's one section. */
+.locfinder-admin .locfinder-card:has(> .locfinder-shortcode-docs) {
+	background: none;
+	box-shadow: none;
+	padding: 0;
+}
+
 .locfinder-shortcode-docs {
-	&__attr-heading {
-		margin-top: var(--locfinder-space-5);
+	// The Pro badge in the brand color, as in the Pro notes on other tabs.
+	--wp-admin-theme-color: var(--locfinder-primary);
+	--locfinder-docs-code-bg: #f6f7f7;
+	--locfinder-docs-line: #dcdcde;
+
+	p {
+		margin: 0;
 	}
 
-	&__tip {
-		margin-top: var(--locfinder-space-4);
+	&__intro {
+		align-items: end;
+		display: grid;
+		gap: var(--locfinder-space-4);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
 	}
 
-	/* Basic shortcode and example code blocks */
-	> h2:first-of-type + p,
-	&__example {
-		background: color-mix(
-			in srgb,
-			var(--locfinder-primary) 5%,
-			var(--locfinder-white)
-		);
-		border: 1px solid
-			color-mix(in srgb, var(--locfinder-primary) 15%, transparent);
-		border-radius: var(--locfinder-radius-sm);
-		color: var(--locfinder-body);
-		line-height: var(--locfinder-lh-relaxed);
-		margin: var(--locfinder-space-3) 0;
-		max-width: 600px;
-		overflow-x: auto;
-		padding: var(--locfinder-space-1) var(--locfinder-space-2);
-		-webkit-overflow-scrolling: touch;
-
-		code {
-			background: transparent;
-			border: 0;
-			color: var(--locfinder-secondary);
-			font-family: var(--locfinder-font-mono);
-			font-size: var(--locfinder-font-size-xs);
-			padding: 0;
-			white-space: nowrap;
-		}
-
-		em {
-			color: var(--locfinder-gray-700);
-			font-size: var(--locfinder-font-size-xs);
-			margin-left: var(--locfinder-space-2);
-		}
+	&__intro:first-child {
+		align-items: start;
 	}
 
-	&__examples {
+	& &__title {
+		color: var(--locfinder-admin-ink);
+		font-size: var(--locfinder-font-size-xl);
+		font-weight: var(--locfinder-fw-bold);
+		line-height: var(--locfinder-lh-tight);
+		margin: 0 0 0.25rem;
+		padding: 0;
+	}
+
+	&__lead {
+		color: var(--locfinder-text-muted);
+	}
+
+	&__note {
+		color: var(--locfinder-text-muted);
+		font-size: var(--locfinder-font-size-xs);
+		margin-top: var(--locfinder-space-2) !important;
+	}
+
+	&__samples {
 		display: grid;
 		gap: var(--locfinder-space-2);
-		margin: var(--locfinder-space-3) 0 var(--locfinder-space-4);
+	}
 
-		.locfinder-shortcode-docs__example {
-			margin: 0;
+	&__label {
+		color: var(--locfinder-text-muted);
+		font-size: var(--locfinder-font-size-xs);
+		font-weight: var(--locfinder-fw-semibold);
+		margin-bottom: 0.25rem !important;
+	}
+
+	&__pro-link {
+		display: inline-block;
+		font-size: var(--locfinder-font-size-sm);
+		margin-top: var(--locfinder-space-1);
+	}
+
+	/* Code samples: the text, then the copy button. */
+	&__code {
+		align-items: center;
+		background: var(--locfinder-docs-code-bg);
+		border-radius: var(--locfinder-radius-lg);
+		display: flex;
+		gap: var(--locfinder-space-2);
+		min-height: 2.5rem;
+		padding: 0.25rem 0.25rem 0.25rem var(--locfinder-space-3);
+
+		code {
+			background: none;
+			border: 0;
+			color: var(--locfinder-admin-ink);
+			flex: 1;
+			font-size: var(--locfinder-font-size-sm);
+			min-width: 0;
+			overflow-wrap: anywhere;
+			padding: 0;
+		}
+
+		.locfinder-pro-badge {
+			flex: none;
 		}
 	}
 
-	/* Columns specific to the shortcode attribute table */
-	.locfinder-table {
-		min-width: 960px;
+	&__copy {
+		align-items: center;
+		background: none;
+		border: 0;
+		border-radius: var(--locfinder-radius-md);
+		color: var(--locfinder-text-muted);
+		cursor: pointer;
+		display: inline-flex;
+		flex: none;
+		height: 2.5rem;
+		justify-content: center;
+		padding: 0;
+		width: 2.5rem;
+
+		&[hidden] {
+			display: none;
+		}
+
+		&:hover {
+			background: var(--locfinder-docs-line);
+			color: var(--locfinder-admin-ink);
+		}
+
+		&:focus-visible {
+			@include focus-ring;
+		}
+	}
+
+	&__copied-icon,
+	&__copy.is-copied &__copy-icon {
+		display: none;
+	}
+
+	&__copy.is-copied {
+		color: var(--locfinder-success);
+	}
+
+	&__copy.is-copied &__copied-icon {
+		display: block;
+	}
+
+	&__copy-error {
+		color: var(--locfinder-error);
+		font-size: var(--locfinder-font-size-sm);
+		margin: 0.25rem 0 0;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	/* Filter */
+	&__filter {
+		display: grid;
+		gap: 0.25rem;
+		justify-self: end;
+		max-width: 22rem;
+		width: 100%;
+
+		&[hidden] {
+			display: none;
+		}
+
+		label {
+			font-weight: var(--locfinder-fw-semibold);
+			margin: 0;
+		}
+
+		input[type="search"] {
+			background: var(--locfinder-white)
+				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350575e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")
+				no-repeat var(--locfinder-space-2) center / 1.125rem;
+			padding-inline-start: 2.5rem;
+		}
+	}
+
+	&__count {
+		color: var(--locfinder-text-muted);
+		font-size: var(--locfinder-font-size-xs);
+		min-height: 1.25em;
+	}
+
+	/* Groups */
+	& &__group-title {
+		color: var(--locfinder-admin-ink);
+		font-size: var(--locfinder-font-size-lg);
+		font-weight: var(--locfinder-fw-bold);
+		margin: 0 0 var(--locfinder-space-2);
+	}
+
+	&__group > &__code {
+		margin-bottom: var(--locfinder-space-3);
+	}
+
+	&__table {
+		border-collapse: collapse;
+		table-layout: fixed;
+		width: 100%;
 
 		th,
 		td {
-			&:first-child {
-				width: 18%;
-			}
-
-			&:nth-child(2) {
-				width: 13%;
-				white-space: nowrap;
-			}
-
-			&:nth-child(3) {
-				width: 39%;
-			}
-
-			&:nth-child(4) {
-				width: 30%;
-			}
+			padding: var(--locfinder-space-2) var(--locfinder-space-1);
+			text-align: start;
+			vertical-align: middle;
 		}
+
+		thead th {
+			border-bottom: 1px solid var(--locfinder-docs-line);
+			color: var(--locfinder-text-muted);
+			font-size: var(--locfinder-font-size-xs);
+			font-weight: var(--locfinder-fw-semibold);
+			padding-top: 0;
+		}
+
+		thead th:first-child {
+			width: 30%;
+		}
+
+		thead th:last-child {
+			width: 34%;
+		}
+
+		tbody tr + tr {
+			border-top: 1px solid var(--locfinder-gray-300);
+		}
+
+		tbody th {
+			font-weight: var(--locfinder-fw-normal);
+		}
+	}
+
+	&__name {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--locfinder-space-1);
+
+		code {
+			background: none;
+			border: 0;
+			color: var(--locfinder-admin-ink);
+			font-size: var(--locfinder-font-size-sm);
+			font-weight: var(--locfinder-fw-semibold);
+			padding: 0;
+		}
+	}
+
+	&__default {
+		color: var(--locfinder-text-muted);
+		display: block;
+		font-size: var(--locfinder-font-size-xs);
+		margin-top: 0.125rem;
+	}
+
+	&__empty {
+		color: var(--locfinder-text-muted);
+		text-align: center;
+	}
+
+	&__table tr[hidden],
+	&__group[hidden],
+	&__empty[hidden] {
+		display: none;
 	}
 }
 
 @media (max-width: 782px) {
 	.locfinder-shortcode-docs {
-		> h2:first-of-type + p,
-		&__example {
-			padding: var(--locfinder-space-3);
+		&__intro {
+			grid-template-columns: 1fr;
 		}
 
-		&__example em {
-			display: block;
-			margin: var(--locfinder-space-2) 0 0;
+		&__filter {
+			justify-self: stretch;
+			max-width: none;
 		}
 
-		.locfinder-table {
-			min-width: 820px;
+		/* Each attribute stacks: name, description, example. */
+		&__table {
+			thead {
+				@include visually-hidden;
+			}
+
+			tr,
+			th,
+			td {
+				display: block;
+				width: auto;
+			}
+
+			tbody th,
+			tbody td {
+				padding: 0.25rem 0;
+			}
+
+			tbody tr {
+				padding: var(--locfinder-space-2) 0;
+			}
 		}
 	}
 
