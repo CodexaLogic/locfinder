@@ -9,7 +9,7 @@
  * Usage: npm run bundle
  */
 
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import { execSync } from "node:child_process";
 import {
 	createWriteStream,
@@ -208,7 +208,7 @@ mkdirSync(OUT_DIR, {
 
 const outFile = join(OUT_DIR, `${SLUG}-${version}.zip`);
 const output = createWriteStream(resolve(outFile));
-const archive = archiver("zip", {
+const archive = new ZipArchive({
 	zlib: {
 		level: 9,
 	},
